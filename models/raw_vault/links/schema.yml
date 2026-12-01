@@ -1,0 +1,508 @@
+version: 2
+models:
+- name: LINK_CURRENCY_SALARY
+  description: Raw Vault Link sourced directly from BRONZE.SALARY; grain is one relationship per LINK_HK
+    connecting HUB_CURRENCY and HUB_SALARY using the approved relationship BRONZE.SALARY->BRONZE.CURRENCY_REF.
+  config:
+    materialized: incremental
+    alias: LINK_CURRENCY_SALARY
+    unique_key: LINK_HK
+    incremental_strategy: append
+    on_schema_change: fail
+    table_format: iceberg
+    catalog: SNOWFLAKE
+    external_volume: SNOWFLAKE_MANAGED
+    tags:
+    - yaml_phase_2
+    - data_vault_link
+    contract:
+      enforced: true
+  columns:
+  - name: LINK_HK
+    description: Deterministic SHA-256 Link hash key derived from the connected Hub hash keys; identifies
+      one governed relationship instance.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - unique
+  - name: SALARY_HUB_HK
+    description: Deterministic Hub hash key referencing the Salary Hub participating in this relationship.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - relationships:
+        to: '{{ ref(''HUB_SALARY'') }}'
+        field: HUB_HK
+  - name: CURRENCY_HUB_HK
+    description: Deterministic Hub hash key referencing the Currency Hub participating in this relationship.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - relationships:
+        to: '{{ ref(''HUB_CURRENCY'') }}'
+        field: HUB_HK
+  - name: LDTS
+    description: Technical load timestamp for the Bronze record, used to order incremental loads and preserve
+      Data Vault history.
+    data_type: TIMESTAMP_NTZ
+    quote: false
+    data_tests:
+    - not_null
+  - name: RSRC
+    description: Record-source identifier naming the approved Bronze relation from which the Data Vault
+      row was derived.
+    data_type: VARCHAR
+    quote: false
+- name: LINK_DEPARTMENT_REF_DEPARTMENT
+  description: Raw Vault Link sourced directly from BRONZE.DEPARTMENT; grain is one relationship per LINK_HK
+    connecting HUB_DEPARTMENT_REF and HUB_DEPARTMENT using the approved relationship BRONZE.DEPARTMENT->BRONZE.DEPARTMENT_REF.
+  config:
+    materialized: incremental
+    alias: LINK_DEPARTMENT_REF_DEPARTMENT
+    unique_key: LINK_HK
+    incremental_strategy: append
+    on_schema_change: fail
+    table_format: iceberg
+    catalog: SNOWFLAKE
+    external_volume: SNOWFLAKE_MANAGED
+    tags:
+    - yaml_phase_2
+    - data_vault_link
+    contract:
+      enforced: true
+  columns:
+  - name: LINK_HK
+    description: Deterministic SHA-256 Link hash key derived from the connected Hub hash keys; identifies
+      one governed relationship instance.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - unique
+  - name: DEPARTMENT_HUB_HK
+    description: Deterministic Hub hash key referencing the Department Hub participating in this relationship.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - relationships:
+        to: '{{ ref(''HUB_DEPARTMENT'') }}'
+        field: HUB_HK
+  - name: DEPARTMENT_REF_HUB_HK
+    description: Deterministic Hub hash key referencing the Department Ref Hub participating in this relationship.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - relationships:
+        to: '{{ ref(''HUB_DEPARTMENT_REF'') }}'
+        field: HUB_HK
+  - name: LDTS
+    description: Technical load timestamp for the Bronze record, used to order incremental loads and preserve
+      Data Vault history.
+    data_type: TIMESTAMP_NTZ
+    quote: false
+    data_tests:
+    - not_null
+  - name: RSRC
+    description: Record-source identifier naming the approved Bronze relation from which the Data Vault
+      row was derived.
+    data_type: VARCHAR
+    quote: false
+- name: LINK_EMPLOYEE_DEPARTMENT
+  description: Raw Vault Link sourced directly from BRONZE.DEPARTMENT; grain is one relationship per LINK_HK
+    connecting HUB_EMPLOYEE and HUB_DEPARTMENT using the approved relationship BRONZE.DEPARTMENT->BRONZE.EMPLOYEE.
+  config:
+    materialized: incremental
+    alias: LINK_EMPLOYEE_DEPARTMENT
+    unique_key: LINK_HK
+    incremental_strategy: append
+    on_schema_change: fail
+    table_format: iceberg
+    catalog: SNOWFLAKE
+    external_volume: SNOWFLAKE_MANAGED
+    tags:
+    - yaml_phase_2
+    - data_vault_link
+    contract:
+      enforced: true
+  columns:
+  - name: LINK_HK
+    description: Deterministic SHA-256 Link hash key derived from the connected Hub hash keys; identifies
+      one governed relationship instance.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - unique
+  - name: DEPARTMENT_HUB_HK
+    description: Deterministic Hub hash key referencing the Department Hub participating in this relationship.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - relationships:
+        to: '{{ ref(''HUB_DEPARTMENT'') }}'
+        field: HUB_HK
+  - name: EMPLOYEE_HUB_HK
+    description: Deterministic Hub hash key referencing the Employee Hub participating in this relationship.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - relationships:
+        to: '{{ ref(''HUB_EMPLOYEE'') }}'
+        field: HUB_HK
+  - name: LDTS
+    description: Technical load timestamp for the Bronze record, used to order incremental loads and preserve
+      Data Vault history.
+    data_type: TIMESTAMP_NTZ
+    quote: false
+    data_tests:
+    - not_null
+  - name: RSRC
+    description: Record-source identifier naming the approved Bronze relation from which the Data Vault
+      row was derived.
+    data_type: VARCHAR
+    quote: false
+- name: LINK_EMPLOYEE_EMPLOYEE_PROJECT
+  description: Raw Vault Link sourced directly from BRONZE.EMPLOYEE_PROJECT; grain is one relationship
+    per LINK_HK connecting HUB_EMPLOYEE and HUB_EMPLOYEE_PROJECT using the approved relationship BRONZE.EMPLOYEE_PROJECT->BRONZE.EMPLOYEE.
+  config:
+    materialized: incremental
+    alias: LINK_EMPLOYEE_EMPLOYEE_PROJECT
+    unique_key: LINK_HK
+    incremental_strategy: append
+    on_schema_change: fail
+    table_format: iceberg
+    catalog: SNOWFLAKE
+    external_volume: SNOWFLAKE_MANAGED
+    tags:
+    - yaml_phase_2
+    - data_vault_link
+    contract:
+      enforced: true
+  columns:
+  - name: LINK_HK
+    description: Deterministic SHA-256 Link hash key derived from the connected Hub hash keys; identifies
+      one governed relationship instance.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - unique
+  - name: EMPLOYEE_PROJECT_HUB_HK
+    description: Deterministic Hub hash key referencing the Employee Project Hub participating in this
+      relationship.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - relationships:
+        to: '{{ ref(''HUB_EMPLOYEE_PROJECT'') }}'
+        field: HUB_HK
+  - name: EMPLOYEE_HUB_HK
+    description: Deterministic Hub hash key referencing the Employee Hub participating in this relationship.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - relationships:
+        to: '{{ ref(''HUB_EMPLOYEE'') }}'
+        field: HUB_HK
+  - name: LDTS
+    description: Technical load timestamp for the Bronze record, used to order incremental loads and preserve
+      Data Vault history.
+    data_type: TIMESTAMP_NTZ
+    quote: false
+    data_tests:
+    - not_null
+  - name: RSRC
+    description: Record-source identifier naming the approved Bronze relation from which the Data Vault
+      row was derived.
+    data_type: VARCHAR
+    quote: false
+- name: LINK_EMPLOYEE_EMPLOYEE_TEAM
+  description: Raw Vault Link sourced directly from BRONZE.EMPLOYEE_TEAM; grain is one relationship per
+    LINK_HK connecting HUB_EMPLOYEE and HUB_EMPLOYEE_TEAM using the approved relationship BRONZE.EMPLOYEE_TEAM->BRONZE.EMPLOYEE.
+  config:
+    materialized: incremental
+    alias: LINK_EMPLOYEE_EMPLOYEE_TEAM
+    unique_key: LINK_HK
+    incremental_strategy: append
+    on_schema_change: fail
+    table_format: iceberg
+    catalog: SNOWFLAKE
+    external_volume: SNOWFLAKE_MANAGED
+    tags:
+    - yaml_phase_2
+    - data_vault_link
+    contract:
+      enforced: true
+  columns:
+  - name: LINK_HK
+    description: Deterministic SHA-256 Link hash key derived from the connected Hub hash keys; identifies
+      one governed relationship instance.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - unique
+  - name: EMPLOYEE_TEAM_HUB_HK
+    description: Deterministic Hub hash key referencing the Employee Team Hub participating in this relationship.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - relationships:
+        to: '{{ ref(''HUB_EMPLOYEE_TEAM'') }}'
+        field: HUB_HK
+  - name: EMPLOYEE_HUB_HK
+    description: Deterministic Hub hash key referencing the Employee Hub participating in this relationship.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - relationships:
+        to: '{{ ref(''HUB_EMPLOYEE'') }}'
+        field: HUB_HK
+  - name: LDTS
+    description: Technical load timestamp for the Bronze record, used to order incremental loads and preserve
+      Data Vault history.
+    data_type: TIMESTAMP_NTZ
+    quote: false
+    data_tests:
+    - not_null
+  - name: RSRC
+    description: Record-source identifier naming the approved Bronze relation from which the Data Vault
+      row was derived.
+    data_type: VARCHAR
+    quote: false
+- name: LINK_EMPLOYEE_SALARY
+  description: Raw Vault Link sourced directly from BRONZE.SALARY; grain is one relationship per LINK_HK
+    connecting HUB_EMPLOYEE and HUB_SALARY using the approved relationship BRONZE.SALARY->BRONZE.EMPLOYEE.
+  config:
+    materialized: incremental
+    alias: LINK_EMPLOYEE_SALARY
+    unique_key: LINK_HK
+    incremental_strategy: append
+    on_schema_change: fail
+    table_format: iceberg
+    catalog: SNOWFLAKE
+    external_volume: SNOWFLAKE_MANAGED
+    tags:
+    - yaml_phase_2
+    - data_vault_link
+    contract:
+      enforced: true
+  columns:
+  - name: LINK_HK
+    description: Deterministic SHA-256 Link hash key derived from the connected Hub hash keys; identifies
+      one governed relationship instance.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - unique
+  - name: SALARY_HUB_HK
+    description: Deterministic Hub hash key referencing the Salary Hub participating in this relationship.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - relationships:
+        to: '{{ ref(''HUB_SALARY'') }}'
+        field: HUB_HK
+  - name: EMPLOYEE_HUB_HK
+    description: Deterministic Hub hash key referencing the Employee Hub participating in this relationship.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - relationships:
+        to: '{{ ref(''HUB_EMPLOYEE'') }}'
+        field: HUB_HK
+  - name: LDTS
+    description: Technical load timestamp for the Bronze record, used to order incremental loads and preserve
+      Data Vault history.
+    data_type: TIMESTAMP_NTZ
+    quote: false
+    data_tests:
+    - not_null
+  - name: RSRC
+    description: Record-source identifier naming the approved Bronze relation from which the Data Vault
+      row was derived.
+    data_type: VARCHAR
+    quote: false
+- name: LINK_MANAGER_TEAM
+  description: Raw Vault Link sourced directly from BRONZE.TEAM; grain is one relationship per LINK_HK
+    connecting HUB_MANAGER and HUB_TEAM using the approved relationship BRONZE.TEAM->BRONZE.MANAGER.
+  config:
+    materialized: incremental
+    alias: LINK_MANAGER_TEAM
+    unique_key: LINK_HK
+    incremental_strategy: append
+    on_schema_change: fail
+    table_format: iceberg
+    catalog: SNOWFLAKE
+    external_volume: SNOWFLAKE_MANAGED
+    tags:
+    - yaml_phase_2
+    - data_vault_link
+    contract:
+      enforced: true
+  columns:
+  - name: LINK_HK
+    description: Deterministic SHA-256 Link hash key derived from the connected Hub hash keys; identifies
+      one governed relationship instance.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - unique
+  - name: TEAM_HUB_HK
+    description: Deterministic Hub hash key referencing the Team Hub participating in this relationship.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - relationships:
+        to: '{{ ref(''HUB_TEAM'') }}'
+        field: HUB_HK
+  - name: MANAGER_HUB_HK
+    description: Deterministic Hub hash key referencing the Manager Hub participating in this relationship.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - relationships:
+        to: '{{ ref(''HUB_MANAGER'') }}'
+        field: HUB_HK
+  - name: LDTS
+    description: Technical load timestamp for the Bronze record, used to order incremental loads and preserve
+      Data Vault history.
+    data_type: TIMESTAMP_NTZ
+    quote: false
+    data_tests:
+    - not_null
+  - name: RSRC
+    description: Record-source identifier naming the approved Bronze relation from which the Data Vault
+      row was derived.
+    data_type: VARCHAR
+    quote: false
+- name: LINK_PROJECT_REF_EMPLOYEE_PROJECT
+  description: Raw Vault Link sourced directly from BRONZE.EMPLOYEE_PROJECT; grain is one relationship
+    per LINK_HK connecting HUB_PROJECT_REF and HUB_EMPLOYEE_PROJECT using the approved relationship BRONZE.EMPLOYEE_PROJECT->BRONZE.PROJECT_REF.
+  config:
+    materialized: incremental
+    alias: LINK_PROJECT_REF_EMPLOYEE_PROJECT
+    unique_key: LINK_HK
+    incremental_strategy: append
+    on_schema_change: fail
+    table_format: iceberg
+    catalog: SNOWFLAKE
+    external_volume: SNOWFLAKE_MANAGED
+    tags:
+    - yaml_phase_2
+    - data_vault_link
+    contract:
+      enforced: true
+  columns:
+  - name: LINK_HK
+    description: Deterministic SHA-256 Link hash key derived from the connected Hub hash keys; identifies
+      one governed relationship instance.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - unique
+  - name: EMPLOYEE_PROJECT_HUB_HK
+    description: Deterministic Hub hash key referencing the Employee Project Hub participating in this
+      relationship.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - relationships:
+        to: '{{ ref(''HUB_EMPLOYEE_PROJECT'') }}'
+        field: HUB_HK
+  - name: PROJECT_REF_HUB_HK
+    description: Deterministic Hub hash key referencing the Project Ref Hub participating in this relationship.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - relationships:
+        to: '{{ ref(''HUB_PROJECT_REF'') }}'
+        field: HUB_HK
+  - name: LDTS
+    description: Technical load timestamp for the Bronze record, used to order incremental loads and preserve
+      Data Vault history.
+    data_type: TIMESTAMP_NTZ
+    quote: false
+    data_tests:
+    - not_null
+  - name: RSRC
+    description: Record-source identifier naming the approved Bronze relation from which the Data Vault
+      row was derived.
+    data_type: VARCHAR
+    quote: false
+- name: LINK_TEAM_EMPLOYEE_TEAM
+  description: Raw Vault Link sourced directly from BRONZE.EMPLOYEE_TEAM; grain is one relationship per
+    LINK_HK connecting HUB_TEAM and HUB_EMPLOYEE_TEAM using the approved relationship BRONZE.EMPLOYEE_TEAM->BRONZE.TEAM.
+  config:
+    materialized: incremental
+    alias: LINK_TEAM_EMPLOYEE_TEAM
+    unique_key: LINK_HK
+    incremental_strategy: append
+    on_schema_change: fail
+    table_format: iceberg
+    catalog: SNOWFLAKE
+    external_volume: SNOWFLAKE_MANAGED
+    tags:
+    - yaml_phase_2
+    - data_vault_link
+    contract:
+      enforced: true
+  columns:
+  - name: LINK_HK
+    description: Deterministic SHA-256 Link hash key derived from the connected Hub hash keys; identifies
+      one governed relationship instance.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - unique
+  - name: EMPLOYEE_TEAM_HUB_HK
+    description: Deterministic Hub hash key referencing the Employee Team Hub participating in this relationship.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - relationships:
+        to: '{{ ref(''HUB_EMPLOYEE_TEAM'') }}'
+        field: HUB_HK
+  - name: TEAM_HUB_HK
+    description: Deterministic Hub hash key referencing the Team Hub participating in this relationship.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - relationships:
+        to: '{{ ref(''HUB_TEAM'') }}'
+        field: HUB_HK
+  - name: LDTS
+    description: Technical load timestamp for the Bronze record, used to order incremental loads and preserve
+      Data Vault history.
+    data_type: TIMESTAMP_NTZ
+    quote: false
+    data_tests:
+    - not_null
+  - name: RSRC
+    description: Record-source identifier naming the approved Bronze relation from which the Data Vault
+      row was derived.
+    data_type: VARCHAR
+    quote: false

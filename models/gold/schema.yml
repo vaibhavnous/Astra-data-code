@@ -1,0 +1,1211 @@
+version: 2
+models:
+- name: DIM_CURRENCY
+  description: Gold dimension generated from HUB_CURRENCY and its approved Silver satellites; business
+    grain is HUB_HK with SCD Type 2 history.
+  config:
+    materialized: incremental
+    database: '{{ env_var(''DBT_SNOWFLAKE_GOLD_DATABASE'', env_var(''DBT_SNOWFLAKE_SILVER_DATABASE''))
+      }}'
+    schema: '{{ env_var(''DBT_SNOWFLAKE_GOLD_SCHEMA'', env_var(''DBT_SNOWFLAKE_SILVER_SCHEMA'')) }}'
+    tags:
+    - gold
+    - approved
+    unique_key: '"astra_scd2_key"'
+    incremental_strategy: merge
+    on_schema_change: fail
+    full_refresh: false
+  meta:
+    astra_generation_status: APPROVED
+    astra_confidence_score: 1.0
+    astra_confidence_reason: The approved Silver design is the governed source for this Gold model.
+    astra_load_strategy: INCREMENTAL_MERGE
+    astra_history_strategy: SCD2
+    astra_business_grain:
+    - HUB_HK
+  columns:
+  - name: HUB_HK
+    description: Generated Gold column HUB_HK.
+    tests:
+    - not_null
+  - name: CURRENCY_CODE
+    description: Generated Gold column CURRENCY_CODE.
+  - name: LDTS
+    description: Generated Gold column LDTS.
+  - name: RSRC
+    description: Generated Gold column RSRC.
+  - name: CURRENCY_NAME
+    description: Generated Gold column CURRENCY_NAME.
+  - name: astra_scd2_key
+    description: Generated Gold column astra_scd2_key.
+    tests:
+    - not_null
+    - unique
+  - name: astra_record_hash
+    description: Generated Gold column astra_record_hash.
+    tests:
+    - not_null
+  - name: astra_valid_from
+    description: Generated Gold column astra_valid_from.
+    tests:
+    - not_null
+  - name: astra_valid_to
+    description: Generated Gold column astra_valid_to.
+  - name: astra_is_current
+    description: Generated Gold column astra_is_current.
+    tests:
+    - not_null
+  - name: astra_source_sync_watermark
+    description: Generated Gold column astra_source_sync_watermark.
+  - name: created_by
+    description: Generated Gold column created_by.
+  - name: modified_by
+    description: Generated Gold column modified_by.
+  - name: created_date
+    description: Generated Gold column created_date.
+  - name: modified_date
+    description: Generated Gold column modified_date.
+- name: DIM_DEPARTMENT
+  description: Gold dimension generated from HUB_DEPARTMENT and its approved Silver satellites; business
+    grain is HUB_HK with SCD Type 2 history.
+  config:
+    materialized: incremental
+    database: '{{ env_var(''DBT_SNOWFLAKE_GOLD_DATABASE'', env_var(''DBT_SNOWFLAKE_SILVER_DATABASE''))
+      }}'
+    schema: '{{ env_var(''DBT_SNOWFLAKE_GOLD_SCHEMA'', env_var(''DBT_SNOWFLAKE_SILVER_SCHEMA'')) }}'
+    tags:
+    - gold
+    - approved
+    unique_key: '"astra_scd2_key"'
+    incremental_strategy: merge
+    on_schema_change: fail
+    full_refresh: false
+  meta:
+    astra_generation_status: APPROVED
+    astra_confidence_score: 1.0
+    astra_confidence_reason: The approved Silver design is the governed source for this Gold model.
+    astra_load_strategy: INCREMENTAL_MERGE
+    astra_history_strategy: SCD2
+    astra_business_grain:
+    - HUB_HK
+  columns:
+  - name: HUB_HK
+    description: Generated Gold column HUB_HK.
+    tests:
+    - not_null
+  - name: DEPARTMENT_ID
+    description: Generated Gold column DEPARTMENT_ID.
+  - name: LDTS
+    description: Generated Gold column LDTS.
+  - name: RSRC
+    description: Generated Gold column RSRC.
+  - name: DEPARTMENT_NAME
+    description: Generated Gold column DEPARTMENT_NAME.
+  - name: MANAGER_NAME
+    description: Generated Gold column MANAGER_NAME.
+  - name: SOURCE_SYNCED_AT
+    description: Generated Gold column SOURCE_SYNCED_AT.
+  - name: astra_scd2_key
+    description: Generated Gold column astra_scd2_key.
+    tests:
+    - not_null
+    - unique
+  - name: astra_record_hash
+    description: Generated Gold column astra_record_hash.
+    tests:
+    - not_null
+  - name: astra_valid_from
+    description: Generated Gold column astra_valid_from.
+    tests:
+    - not_null
+  - name: astra_valid_to
+    description: Generated Gold column astra_valid_to.
+  - name: astra_is_current
+    description: Generated Gold column astra_is_current.
+    tests:
+    - not_null
+  - name: astra_source_sync_watermark
+    description: Generated Gold column astra_source_sync_watermark.
+  - name: created_by
+    description: Generated Gold column created_by.
+  - name: modified_by
+    description: Generated Gold column modified_by.
+  - name: created_date
+    description: Generated Gold column created_date.
+  - name: modified_date
+    description: Generated Gold column modified_date.
+- name: DIM_DEPARTMENT_REF
+  description: Gold dimension generated from HUB_DEPARTMENT_REF and its approved Silver satellites; business
+    grain is HUB_HK with SCD Type 2 history.
+  config:
+    materialized: incremental
+    database: '{{ env_var(''DBT_SNOWFLAKE_GOLD_DATABASE'', env_var(''DBT_SNOWFLAKE_SILVER_DATABASE''))
+      }}'
+    schema: '{{ env_var(''DBT_SNOWFLAKE_GOLD_SCHEMA'', env_var(''DBT_SNOWFLAKE_SILVER_SCHEMA'')) }}'
+    tags:
+    - gold
+    - approved
+    unique_key: '"astra_scd2_key"'
+    incremental_strategy: merge
+    on_schema_change: fail
+    full_refresh: false
+  meta:
+    astra_generation_status: APPROVED
+    astra_confidence_score: 1.0
+    astra_confidence_reason: The approved Silver design is the governed source for this Gold model.
+    astra_load_strategy: INCREMENTAL_MERGE
+    astra_history_strategy: SCD2
+    astra_business_grain:
+    - HUB_HK
+  columns:
+  - name: HUB_HK
+    description: Generated Gold column HUB_HK.
+    tests:
+    - not_null
+  - name: DEPARTMENT_ID
+    description: Generated Gold column DEPARTMENT_ID.
+  - name: LDTS
+    description: Generated Gold column LDTS.
+  - name: RSRC
+    description: Generated Gold column RSRC.
+  - name: DEPARTMENT_TITLE
+    description: Generated Gold column DEPARTMENT_TITLE.
+  - name: COST_CENTER
+    description: Generated Gold column COST_CENTER.
+  - name: SOURCE_SYNCED_AT
+    description: Generated Gold column SOURCE_SYNCED_AT.
+  - name: astra_scd2_key
+    description: Generated Gold column astra_scd2_key.
+    tests:
+    - not_null
+    - unique
+  - name: astra_record_hash
+    description: Generated Gold column astra_record_hash.
+    tests:
+    - not_null
+  - name: astra_valid_from
+    description: Generated Gold column astra_valid_from.
+    tests:
+    - not_null
+  - name: astra_valid_to
+    description: Generated Gold column astra_valid_to.
+  - name: astra_is_current
+    description: Generated Gold column astra_is_current.
+    tests:
+    - not_null
+  - name: astra_source_sync_watermark
+    description: Generated Gold column astra_source_sync_watermark.
+  - name: created_by
+    description: Generated Gold column created_by.
+  - name: modified_by
+    description: Generated Gold column modified_by.
+  - name: created_date
+    description: Generated Gold column created_date.
+  - name: modified_date
+    description: Generated Gold column modified_date.
+- name: DIM_EMPLOYEE
+  description: Gold dimension generated from HUB_EMPLOYEE and its approved Silver satellites; business
+    grain is HUB_HK with SCD Type 2 history.
+  config:
+    materialized: incremental
+    database: '{{ env_var(''DBT_SNOWFLAKE_GOLD_DATABASE'', env_var(''DBT_SNOWFLAKE_SILVER_DATABASE''))
+      }}'
+    schema: '{{ env_var(''DBT_SNOWFLAKE_GOLD_SCHEMA'', env_var(''DBT_SNOWFLAKE_SILVER_SCHEMA'')) }}'
+    tags:
+    - gold
+    - approved
+    unique_key: '"astra_scd2_key"'
+    incremental_strategy: merge
+    on_schema_change: fail
+    full_refresh: false
+  meta:
+    astra_generation_status: APPROVED
+    astra_confidence_score: 1.0
+    astra_confidence_reason: The approved Silver design is the governed source for this Gold model.
+    astra_load_strategy: INCREMENTAL_MERGE
+    astra_history_strategy: SCD2
+    astra_business_grain:
+    - HUB_HK
+  columns:
+  - name: HUB_HK
+    description: Generated Gold column HUB_HK.
+    tests:
+    - not_null
+  - name: ENO
+    description: Generated Gold column ENO.
+  - name: LDTS
+    description: Generated Gold column LDTS.
+  - name: RSRC
+    description: Generated Gold column RSRC.
+  - name: ADDRESS_LINE
+    description: Generated Gold column ADDRESS_LINE.
+  - name: CITY
+    description: Generated Gold column CITY.
+  - name: STATE_PROVINCE
+    description: Generated Gold column STATE_PROVINCE.
+  - name: COUNTRY
+    description: Generated Gold column COUNTRY.
+  - name: SOURCE_SYNCED_AT
+    description: Generated Gold column SOURCE_SYNCED_AT.
+  - name: ENAME
+    description: Generated Gold column ENAME.
+  - name: EMAIL
+    description: Generated Gold column EMAIL.
+  - name: PHONE
+    description: Generated Gold column PHONE.
+  - name: JOIN_DATE
+    description: Generated Gold column JOIN_DATE.
+  - name: IS_DELETED
+    description: Generated Gold column IS_DELETED.
+  - name: astra_scd2_key
+    description: Generated Gold column astra_scd2_key.
+    tests:
+    - not_null
+    - unique
+  - name: astra_record_hash
+    description: Generated Gold column astra_record_hash.
+    tests:
+    - not_null
+  - name: astra_valid_from
+    description: Generated Gold column astra_valid_from.
+    tests:
+    - not_null
+  - name: astra_valid_to
+    description: Generated Gold column astra_valid_to.
+  - name: astra_is_current
+    description: Generated Gold column astra_is_current.
+    tests:
+    - not_null
+  - name: astra_source_sync_watermark
+    description: Generated Gold column astra_source_sync_watermark.
+  - name: created_by
+    description: Generated Gold column created_by.
+  - name: modified_by
+    description: Generated Gold column modified_by.
+  - name: created_date
+    description: Generated Gold column created_date.
+  - name: modified_date
+    description: Generated Gold column modified_date.
+- name: DIM_EMPLOYEE_PROJECT
+  description: Gold dimension generated from HUB_EMPLOYEE_PROJECT and its approved Silver satellites;
+    business grain is HUB_HK with SCD Type 2 history.
+  config:
+    materialized: incremental
+    database: '{{ env_var(''DBT_SNOWFLAKE_GOLD_DATABASE'', env_var(''DBT_SNOWFLAKE_SILVER_DATABASE''))
+      }}'
+    schema: '{{ env_var(''DBT_SNOWFLAKE_GOLD_SCHEMA'', env_var(''DBT_SNOWFLAKE_SILVER_SCHEMA'')) }}'
+    tags:
+    - gold
+    - approved
+    unique_key: '"astra_scd2_key"'
+    incremental_strategy: merge
+    on_schema_change: fail
+    full_refresh: false
+  meta:
+    astra_generation_status: APPROVED
+    astra_confidence_score: 1.0
+    astra_confidence_reason: The approved Silver design is the governed source for this Gold model.
+    astra_load_strategy: INCREMENTAL_MERGE
+    astra_history_strategy: SCD2
+    astra_business_grain:
+    - HUB_HK
+  columns:
+  - name: HUB_HK
+    description: Generated Gold column HUB_HK.
+    tests:
+    - not_null
+  - name: PROJECT_ID
+    description: Generated Gold column PROJECT_ID.
+  - name: LDTS
+    description: Generated Gold column LDTS.
+  - name: RSRC
+    description: Generated Gold column RSRC.
+  - name: PROJECT_NAME
+    description: Generated Gold column PROJECT_NAME.
+  - name: PROJECT_ROLE
+    description: Generated Gold column PROJECT_ROLE.
+  - name: START_DATE
+    description: Generated Gold column START_DATE.
+  - name: SOURCE_SYNCED_AT
+    description: Generated Gold column SOURCE_SYNCED_AT.
+  - name: astra_scd2_key
+    description: Generated Gold column astra_scd2_key.
+    tests:
+    - not_null
+    - unique
+  - name: astra_record_hash
+    description: Generated Gold column astra_record_hash.
+    tests:
+    - not_null
+  - name: astra_valid_from
+    description: Generated Gold column astra_valid_from.
+    tests:
+    - not_null
+  - name: astra_valid_to
+    description: Generated Gold column astra_valid_to.
+  - name: astra_is_current
+    description: Generated Gold column astra_is_current.
+    tests:
+    - not_null
+  - name: astra_source_sync_watermark
+    description: Generated Gold column astra_source_sync_watermark.
+  - name: created_by
+    description: Generated Gold column created_by.
+  - name: modified_by
+    description: Generated Gold column modified_by.
+  - name: created_date
+    description: Generated Gold column created_date.
+  - name: modified_date
+    description: Generated Gold column modified_date.
+- name: DIM_EMPLOYEE_TEAM
+  description: Gold dimension generated from HUB_EMPLOYEE_TEAM and its approved Silver satellites; business
+    grain is HUB_HK with SCD Type 2 history.
+  config:
+    materialized: incremental
+    database: '{{ env_var(''DBT_SNOWFLAKE_GOLD_DATABASE'', env_var(''DBT_SNOWFLAKE_SILVER_DATABASE''))
+      }}'
+    schema: '{{ env_var(''DBT_SNOWFLAKE_GOLD_SCHEMA'', env_var(''DBT_SNOWFLAKE_SILVER_SCHEMA'')) }}'
+    tags:
+    - gold
+    - approved
+    unique_key: '"astra_scd2_key"'
+    incremental_strategy: merge
+    on_schema_change: fail
+    full_refresh: false
+  meta:
+    astra_generation_status: APPROVED
+    astra_confidence_score: 1.0
+    astra_confidence_reason: The approved Silver design is the governed source for this Gold model.
+    astra_load_strategy: INCREMENTAL_MERGE
+    astra_history_strategy: SCD2
+    astra_business_grain:
+    - HUB_HK
+  columns:
+  - name: HUB_HK
+    description: Generated Gold column HUB_HK.
+    tests:
+    - not_null
+  - name: TEAM_ID
+    description: Generated Gold column TEAM_ID.
+  - name: LDTS
+    description: Generated Gold column LDTS.
+  - name: RSRC
+    description: Generated Gold column RSRC.
+  - name: SOURCE_SYNCED_AT
+    description: Generated Gold column SOURCE_SYNCED_AT.
+  - name: astra_scd2_key
+    description: Generated Gold column astra_scd2_key.
+    tests:
+    - not_null
+    - unique
+  - name: astra_record_hash
+    description: Generated Gold column astra_record_hash.
+    tests:
+    - not_null
+  - name: astra_valid_from
+    description: Generated Gold column astra_valid_from.
+    tests:
+    - not_null
+  - name: astra_valid_to
+    description: Generated Gold column astra_valid_to.
+  - name: astra_is_current
+    description: Generated Gold column astra_is_current.
+    tests:
+    - not_null
+  - name: astra_source_sync_watermark
+    description: Generated Gold column astra_source_sync_watermark.
+  - name: created_by
+    description: Generated Gold column created_by.
+  - name: modified_by
+    description: Generated Gold column modified_by.
+  - name: created_date
+    description: Generated Gold column created_date.
+  - name: modified_date
+    description: Generated Gold column modified_date.
+- name: DIM_MANAGER
+  description: Gold dimension generated from HUB_MANAGER and its approved Silver satellites; business
+    grain is HUB_HK with SCD Type 2 history.
+  config:
+    materialized: incremental
+    database: '{{ env_var(''DBT_SNOWFLAKE_GOLD_DATABASE'', env_var(''DBT_SNOWFLAKE_SILVER_DATABASE''))
+      }}'
+    schema: '{{ env_var(''DBT_SNOWFLAKE_GOLD_SCHEMA'', env_var(''DBT_SNOWFLAKE_SILVER_SCHEMA'')) }}'
+    tags:
+    - gold
+    - approved
+    unique_key: '"astra_scd2_key"'
+    incremental_strategy: merge
+    on_schema_change: fail
+    full_refresh: false
+  meta:
+    astra_generation_status: APPROVED
+    astra_confidence_score: 1.0
+    astra_confidence_reason: The approved Silver design is the governed source for this Gold model.
+    astra_load_strategy: INCREMENTAL_MERGE
+    astra_history_strategy: SCD2
+    astra_business_grain:
+    - HUB_HK
+  columns:
+  - name: HUB_HK
+    description: Generated Gold column HUB_HK.
+    tests:
+    - not_null
+  - name: MANAGER_ID
+    description: Generated Gold column MANAGER_ID.
+  - name: LDTS
+    description: Generated Gold column LDTS.
+  - name: RSRC
+    description: Generated Gold column RSRC.
+  - name: TEAM_MANAGER_NAME
+    description: Generated Gold column TEAM_MANAGER_NAME.
+  - name: SOURCE_SYNCED_AT
+    description: Generated Gold column SOURCE_SYNCED_AT.
+  - name: astra_scd2_key
+    description: Generated Gold column astra_scd2_key.
+    tests:
+    - not_null
+    - unique
+  - name: astra_record_hash
+    description: Generated Gold column astra_record_hash.
+    tests:
+    - not_null
+  - name: astra_valid_from
+    description: Generated Gold column astra_valid_from.
+    tests:
+    - not_null
+  - name: astra_valid_to
+    description: Generated Gold column astra_valid_to.
+  - name: astra_is_current
+    description: Generated Gold column astra_is_current.
+    tests:
+    - not_null
+  - name: astra_source_sync_watermark
+    description: Generated Gold column astra_source_sync_watermark.
+  - name: created_by
+    description: Generated Gold column created_by.
+  - name: modified_by
+    description: Generated Gold column modified_by.
+  - name: created_date
+    description: Generated Gold column created_date.
+  - name: modified_date
+    description: Generated Gold column modified_date.
+- name: DIM_PROJECT_REF
+  description: Gold dimension generated from HUB_PROJECT_REF and its approved Silver satellites; business
+    grain is HUB_HK with SCD Type 2 history.
+  config:
+    materialized: incremental
+    database: '{{ env_var(''DBT_SNOWFLAKE_GOLD_DATABASE'', env_var(''DBT_SNOWFLAKE_SILVER_DATABASE''))
+      }}'
+    schema: '{{ env_var(''DBT_SNOWFLAKE_GOLD_SCHEMA'', env_var(''DBT_SNOWFLAKE_SILVER_SCHEMA'')) }}'
+    tags:
+    - gold
+    - approved
+    unique_key: '"astra_scd2_key"'
+    incremental_strategy: merge
+    on_schema_change: fail
+    full_refresh: false
+  meta:
+    astra_generation_status: APPROVED
+    astra_confidence_score: 1.0
+    astra_confidence_reason: The approved Silver design is the governed source for this Gold model.
+    astra_load_strategy: INCREMENTAL_MERGE
+    astra_history_strategy: SCD2
+    astra_business_grain:
+    - HUB_HK
+  columns:
+  - name: HUB_HK
+    description: Generated Gold column HUB_HK.
+    tests:
+    - not_null
+  - name: PROJECT_ID
+    description: Generated Gold column PROJECT_ID.
+  - name: LDTS
+    description: Generated Gold column LDTS.
+  - name: RSRC
+    description: Generated Gold column RSRC.
+  - name: PROJECT_STATUS
+    description: Generated Gold column PROJECT_STATUS.
+  - name: SOURCE_SYNCED_AT
+    description: Generated Gold column SOURCE_SYNCED_AT.
+  - name: astra_scd2_key
+    description: Generated Gold column astra_scd2_key.
+    tests:
+    - not_null
+    - unique
+  - name: astra_record_hash
+    description: Generated Gold column astra_record_hash.
+    tests:
+    - not_null
+  - name: astra_valid_from
+    description: Generated Gold column astra_valid_from.
+    tests:
+    - not_null
+  - name: astra_valid_to
+    description: Generated Gold column astra_valid_to.
+  - name: astra_is_current
+    description: Generated Gold column astra_is_current.
+    tests:
+    - not_null
+  - name: astra_source_sync_watermark
+    description: Generated Gold column astra_source_sync_watermark.
+  - name: created_by
+    description: Generated Gold column created_by.
+  - name: modified_by
+    description: Generated Gold column modified_by.
+  - name: created_date
+    description: Generated Gold column created_date.
+  - name: modified_date
+    description: Generated Gold column modified_date.
+- name: DIM_SALARY
+  description: Gold dimension generated from HUB_SALARY and its approved Silver satellites; business grain
+    is HUB_HK with SCD Type 2 history.
+  config:
+    materialized: incremental
+    database: '{{ env_var(''DBT_SNOWFLAKE_GOLD_DATABASE'', env_var(''DBT_SNOWFLAKE_SILVER_DATABASE''))
+      }}'
+    schema: '{{ env_var(''DBT_SNOWFLAKE_GOLD_SCHEMA'', env_var(''DBT_SNOWFLAKE_SILVER_SCHEMA'')) }}'
+    tags:
+    - gold
+    - approved
+    unique_key: '"astra_scd2_key"'
+    incremental_strategy: merge
+    on_schema_change: fail
+    full_refresh: false
+  meta:
+    astra_generation_status: APPROVED
+    astra_confidence_score: 1.0
+    astra_confidence_reason: The approved Silver design is the governed source for this Gold model.
+    astra_load_strategy: INCREMENTAL_MERGE
+    astra_history_strategy: SCD2
+    astra_business_grain:
+    - HUB_HK
+  columns:
+  - name: HUB_HK
+    description: Generated Gold column HUB_HK.
+    tests:
+    - not_null
+  - name: ENO
+    description: Generated Gold column ENO.
+  - name: LDTS
+    description: Generated Gold column LDTS.
+  - name: RSRC
+    description: Generated Gold column RSRC.
+  - name: EFFECTIVE_DATE
+    description: Generated Gold column EFFECTIVE_DATE.
+  - name: SOURCE_SYNCED_AT
+    description: Generated Gold column SOURCE_SYNCED_AT.
+  - name: astra_scd2_key
+    description: Generated Gold column astra_scd2_key.
+    tests:
+    - not_null
+    - unique
+  - name: astra_record_hash
+    description: Generated Gold column astra_record_hash.
+    tests:
+    - not_null
+  - name: astra_valid_from
+    description: Generated Gold column astra_valid_from.
+    tests:
+    - not_null
+  - name: astra_valid_to
+    description: Generated Gold column astra_valid_to.
+  - name: astra_is_current
+    description: Generated Gold column astra_is_current.
+    tests:
+    - not_null
+  - name: astra_source_sync_watermark
+    description: Generated Gold column astra_source_sync_watermark.
+  - name: created_by
+    description: Generated Gold column created_by.
+  - name: modified_by
+    description: Generated Gold column modified_by.
+  - name: created_date
+    description: Generated Gold column created_date.
+  - name: modified_date
+    description: Generated Gold column modified_date.
+- name: DIM_TEAM
+  description: Gold dimension generated from HUB_TEAM and its approved Silver satellites; business grain
+    is HUB_HK with SCD Type 2 history.
+  config:
+    materialized: incremental
+    database: '{{ env_var(''DBT_SNOWFLAKE_GOLD_DATABASE'', env_var(''DBT_SNOWFLAKE_SILVER_DATABASE''))
+      }}'
+    schema: '{{ env_var(''DBT_SNOWFLAKE_GOLD_SCHEMA'', env_var(''DBT_SNOWFLAKE_SILVER_SCHEMA'')) }}'
+    tags:
+    - gold
+    - approved
+    unique_key: '"astra_scd2_key"'
+    incremental_strategy: merge
+    on_schema_change: fail
+    full_refresh: false
+  meta:
+    astra_generation_status: APPROVED
+    astra_confidence_score: 1.0
+    astra_confidence_reason: The approved Silver design is the governed source for this Gold model.
+    astra_load_strategy: INCREMENTAL_MERGE
+    astra_history_strategy: SCD2
+    astra_business_grain:
+    - HUB_HK
+  columns:
+  - name: HUB_HK
+    description: Generated Gold column HUB_HK.
+    tests:
+    - not_null
+  - name: TEAM_ID
+    description: Generated Gold column TEAM_ID.
+  - name: LDTS
+    description: Generated Gold column LDTS.
+  - name: RSRC
+    description: Generated Gold column RSRC.
+  - name: TEAM_NAME
+    description: Generated Gold column TEAM_NAME.
+  - name: SOURCE_SYNCED_AT
+    description: Generated Gold column SOURCE_SYNCED_AT.
+  - name: astra_scd2_key
+    description: Generated Gold column astra_scd2_key.
+    tests:
+    - not_null
+    - unique
+  - name: astra_record_hash
+    description: Generated Gold column astra_record_hash.
+    tests:
+    - not_null
+  - name: astra_valid_from
+    description: Generated Gold column astra_valid_from.
+    tests:
+    - not_null
+  - name: astra_valid_to
+    description: Generated Gold column astra_valid_to.
+  - name: astra_is_current
+    description: Generated Gold column astra_is_current.
+    tests:
+    - not_null
+  - name: astra_source_sync_watermark
+    description: Generated Gold column astra_source_sync_watermark.
+  - name: created_by
+    description: Generated Gold column created_by.
+  - name: modified_by
+    description: Generated Gold column modified_by.
+  - name: created_date
+    description: Generated Gold column created_date.
+  - name: modified_date
+    description: Generated Gold column modified_date.
+- name: FACT_EMPLOYEE_DEPARTMENT
+  description: Gold fact generated from LINK_EMPLOYEE_DEPARTMENT and its approved Silver satellites; business
+    grain is LINK_HK.
+  config:
+    materialized: incremental
+    database: '{{ env_var(''DBT_SNOWFLAKE_GOLD_DATABASE'', env_var(''DBT_SNOWFLAKE_SILVER_DATABASE''))
+      }}'
+    schema: '{{ env_var(''DBT_SNOWFLAKE_GOLD_SCHEMA'', env_var(''DBT_SNOWFLAKE_SILVER_SCHEMA'')) }}'
+    tags:
+    - gold
+    - approved
+    unique_key: '"LINK_HK"'
+    incremental_strategy: merge
+    on_schema_change: fail
+    full_refresh: false
+  meta:
+    astra_generation_status: APPROVED
+    astra_confidence_score: 1.0
+    astra_confidence_reason: The approved Silver design is the governed source for this Gold model.
+    astra_load_strategy: INCREMENTAL_MERGE
+    astra_history_strategy: NONE
+    astra_business_grain:
+    - LINK_HK
+  columns:
+  - name: LINK_HK
+    description: Generated Gold column LINK_HK.
+    tests:
+    - not_null
+    - unique
+  - name: DEPARTMENT_HUB_HK
+    description: Generated Gold column DEPARTMENT_HUB_HK.
+    tests:
+    - not_null
+    - relationships:
+        field: HUB_HK
+        to: '{{ ref(''DIM_DEPARTMENT'') }}'
+  - name: EMPLOYEE_HUB_HK
+    description: Generated Gold column EMPLOYEE_HUB_HK.
+    tests:
+    - not_null
+    - relationships:
+        field: HUB_HK
+        to: '{{ ref(''DIM_EMPLOYEE'') }}'
+  - name: LDTS
+    description: Generated Gold column LDTS.
+  - name: RSRC
+    description: Generated Gold column RSRC.
+  - name: astra_source_sync_watermark
+    description: Generated Gold column astra_source_sync_watermark.
+  - name: created_by
+    description: Generated Gold column created_by.
+  - name: modified_by
+    description: Generated Gold column modified_by.
+  - name: created_date
+    description: Generated Gold column created_date.
+  - name: modified_date
+    description: Generated Gold column modified_date.
+- name: FACT_DEPARTMENT_REF_DEPARTMENT
+  description: Gold fact generated from LINK_DEPARTMENT_REF_DEPARTMENT and its approved Silver satellites;
+    business grain is LINK_HK.
+  config:
+    materialized: incremental
+    database: '{{ env_var(''DBT_SNOWFLAKE_GOLD_DATABASE'', env_var(''DBT_SNOWFLAKE_SILVER_DATABASE''))
+      }}'
+    schema: '{{ env_var(''DBT_SNOWFLAKE_GOLD_SCHEMA'', env_var(''DBT_SNOWFLAKE_SILVER_SCHEMA'')) }}'
+    tags:
+    - gold
+    - approved
+    unique_key: '"LINK_HK"'
+    incremental_strategy: merge
+    on_schema_change: fail
+    full_refresh: false
+  meta:
+    astra_generation_status: APPROVED
+    astra_confidence_score: 1.0
+    astra_confidence_reason: The approved Silver design is the governed source for this Gold model.
+    astra_load_strategy: INCREMENTAL_MERGE
+    astra_history_strategy: NONE
+    astra_business_grain:
+    - LINK_HK
+  columns:
+  - name: LINK_HK
+    description: Generated Gold column LINK_HK.
+    tests:
+    - not_null
+    - unique
+  - name: DEPARTMENT_HUB_HK
+    description: Generated Gold column DEPARTMENT_HUB_HK.
+    tests:
+    - not_null
+    - relationships:
+        field: HUB_HK
+        to: '{{ ref(''DIM_DEPARTMENT'') }}'
+  - name: DEPARTMENT_REF_HUB_HK
+    description: Generated Gold column DEPARTMENT_REF_HUB_HK.
+    tests:
+    - not_null
+    - relationships:
+        field: HUB_HK
+        to: '{{ ref(''DIM_DEPARTMENT_REF'') }}'
+  - name: LDTS
+    description: Generated Gold column LDTS.
+  - name: RSRC
+    description: Generated Gold column RSRC.
+  - name: LOCATION
+    description: Generated Gold column LOCATION.
+  - name: astra_source_sync_watermark
+    description: Generated Gold column astra_source_sync_watermark.
+  - name: created_by
+    description: Generated Gold column created_by.
+  - name: modified_by
+    description: Generated Gold column modified_by.
+  - name: created_date
+    description: Generated Gold column created_date.
+  - name: modified_date
+    description: Generated Gold column modified_date.
+- name: FACT_EMPLOYEE_EMPLOYEE_PROJECT
+  description: Gold fact generated from LINK_EMPLOYEE_EMPLOYEE_PROJECT and its approved Silver satellites;
+    business grain is LINK_HK.
+  config:
+    materialized: incremental
+    database: '{{ env_var(''DBT_SNOWFLAKE_GOLD_DATABASE'', env_var(''DBT_SNOWFLAKE_SILVER_DATABASE''))
+      }}'
+    schema: '{{ env_var(''DBT_SNOWFLAKE_GOLD_SCHEMA'', env_var(''DBT_SNOWFLAKE_SILVER_SCHEMA'')) }}'
+    tags:
+    - gold
+    - approved
+    unique_key: '"LINK_HK"'
+    incremental_strategy: merge
+    on_schema_change: fail
+    full_refresh: false
+  meta:
+    astra_generation_status: APPROVED
+    astra_confidence_score: 1.0
+    astra_confidence_reason: The approved Silver design is the governed source for this Gold model.
+    astra_load_strategy: INCREMENTAL_MERGE
+    astra_history_strategy: NONE
+    astra_business_grain:
+    - LINK_HK
+  columns:
+  - name: LINK_HK
+    description: Generated Gold column LINK_HK.
+    tests:
+    - not_null
+    - unique
+  - name: EMPLOYEE_PROJECT_HUB_HK
+    description: Generated Gold column EMPLOYEE_PROJECT_HUB_HK.
+    tests:
+    - not_null
+    - relationships:
+        field: HUB_HK
+        to: '{{ ref(''DIM_EMPLOYEE_PROJECT'') }}'
+  - name: EMPLOYEE_HUB_HK
+    description: Generated Gold column EMPLOYEE_HUB_HK.
+    tests:
+    - not_null
+    - relationships:
+        field: HUB_HK
+        to: '{{ ref(''DIM_EMPLOYEE'') }}'
+  - name: LDTS
+    description: Generated Gold column LDTS.
+  - name: RSRC
+    description: Generated Gold column RSRC.
+  - name: astra_source_sync_watermark
+    description: Generated Gold column astra_source_sync_watermark.
+  - name: created_by
+    description: Generated Gold column created_by.
+  - name: modified_by
+    description: Generated Gold column modified_by.
+  - name: created_date
+    description: Generated Gold column created_date.
+  - name: modified_date
+    description: Generated Gold column modified_date.
+- name: FACT_PROJECT_REF_EMPLOYEE_PROJECT
+  description: Gold fact generated from LINK_PROJECT_REF_EMPLOYEE_PROJECT and its approved Silver satellites;
+    business grain is LINK_HK.
+  config:
+    materialized: incremental
+    database: '{{ env_var(''DBT_SNOWFLAKE_GOLD_DATABASE'', env_var(''DBT_SNOWFLAKE_SILVER_DATABASE''))
+      }}'
+    schema: '{{ env_var(''DBT_SNOWFLAKE_GOLD_SCHEMA'', env_var(''DBT_SNOWFLAKE_SILVER_SCHEMA'')) }}'
+    tags:
+    - gold
+    - approved
+    unique_key: '"LINK_HK"'
+    incremental_strategy: merge
+    on_schema_change: fail
+    full_refresh: false
+  meta:
+    astra_generation_status: APPROVED
+    astra_confidence_score: 1.0
+    astra_confidence_reason: The approved Silver design is the governed source for this Gold model.
+    astra_load_strategy: INCREMENTAL_MERGE
+    astra_history_strategy: NONE
+    astra_business_grain:
+    - LINK_HK
+  columns:
+  - name: LINK_HK
+    description: Generated Gold column LINK_HK.
+    tests:
+    - not_null
+    - unique
+  - name: EMPLOYEE_PROJECT_HUB_HK
+    description: Generated Gold column EMPLOYEE_PROJECT_HUB_HK.
+    tests:
+    - not_null
+    - relationships:
+        field: HUB_HK
+        to: '{{ ref(''DIM_EMPLOYEE_PROJECT'') }}'
+  - name: PROJECT_REF_HUB_HK
+    description: Generated Gold column PROJECT_REF_HUB_HK.
+    tests:
+    - not_null
+    - relationships:
+        field: HUB_HK
+        to: '{{ ref(''DIM_PROJECT_REF'') }}'
+  - name: LDTS
+    description: Generated Gold column LDTS.
+  - name: RSRC
+    description: Generated Gold column RSRC.
+  - name: astra_source_sync_watermark
+    description: Generated Gold column astra_source_sync_watermark.
+  - name: created_by
+    description: Generated Gold column created_by.
+  - name: modified_by
+    description: Generated Gold column modified_by.
+  - name: created_date
+    description: Generated Gold column created_date.
+  - name: modified_date
+    description: Generated Gold column modified_date.
+- name: FACT_EMPLOYEE_EMPLOYEE_TEAM
+  description: Gold fact generated from LINK_EMPLOYEE_EMPLOYEE_TEAM and its approved Silver satellites;
+    business grain is LINK_HK.
+  config:
+    materialized: incremental
+    database: '{{ env_var(''DBT_SNOWFLAKE_GOLD_DATABASE'', env_var(''DBT_SNOWFLAKE_SILVER_DATABASE''))
+      }}'
+    schema: '{{ env_var(''DBT_SNOWFLAKE_GOLD_SCHEMA'', env_var(''DBT_SNOWFLAKE_SILVER_SCHEMA'')) }}'
+    tags:
+    - gold
+    - approved
+    unique_key: '"LINK_HK"'
+    incremental_strategy: merge
+    on_schema_change: fail
+    full_refresh: false
+  meta:
+    astra_generation_status: APPROVED
+    astra_confidence_score: 1.0
+    astra_confidence_reason: The approved Silver design is the governed source for this Gold model.
+    astra_load_strategy: INCREMENTAL_MERGE
+    astra_history_strategy: NONE
+    astra_business_grain:
+    - LINK_HK
+  columns:
+  - name: LINK_HK
+    description: Generated Gold column LINK_HK.
+    tests:
+    - not_null
+    - unique
+  - name: EMPLOYEE_TEAM_HUB_HK
+    description: Generated Gold column EMPLOYEE_TEAM_HUB_HK.
+    tests:
+    - not_null
+    - relationships:
+        field: HUB_HK
+        to: '{{ ref(''DIM_EMPLOYEE_TEAM'') }}'
+  - name: EMPLOYEE_HUB_HK
+    description: Generated Gold column EMPLOYEE_HUB_HK.
+    tests:
+    - not_null
+    - relationships:
+        field: HUB_HK
+        to: '{{ ref(''DIM_EMPLOYEE'') }}'
+  - name: LDTS
+    description: Generated Gold column LDTS.
+  - name: RSRC
+    description: Generated Gold column RSRC.
+  - name: astra_source_sync_watermark
+    description: Generated Gold column astra_source_sync_watermark.
+  - name: created_by
+    description: Generated Gold column created_by.
+  - name: modified_by
+    description: Generated Gold column modified_by.
+  - name: created_date
+    description: Generated Gold column created_date.
+  - name: modified_date
+    description: Generated Gold column modified_date.
+- name: FACT_TEAM_EMPLOYEE_TEAM
+  description: Gold fact generated from LINK_TEAM_EMPLOYEE_TEAM and its approved Silver satellites; business
+    grain is LINK_HK.
+  config:
+    materialized: incremental
+    database: '{{ env_var(''DBT_SNOWFLAKE_GOLD_DATABASE'', env_var(''DBT_SNOWFLAKE_SILVER_DATABASE''))
+      }}'
+    schema: '{{ env_var(''DBT_SNOWFLAKE_GOLD_SCHEMA'', env_var(''DBT_SNOWFLAKE_SILVER_SCHEMA'')) }}'
+    tags:
+    - gold
+    - approved
+    unique_key: '"LINK_HK"'
+    incremental_strategy: merge
+    on_schema_change: fail
+    full_refresh: false
+  meta:
+    astra_generation_status: APPROVED
+    astra_confidence_score: 1.0
+    astra_confidence_reason: The approved Silver design is the governed source for this Gold model.
+    astra_load_strategy: INCREMENTAL_MERGE
+    astra_history_strategy: NONE
+    astra_business_grain:
+    - LINK_HK
+  columns:
+  - name: LINK_HK
+    description: Generated Gold column LINK_HK.
+    tests:
+    - not_null
+    - unique
+  - name: EMPLOYEE_TEAM_HUB_HK
+    description: Generated Gold column EMPLOYEE_TEAM_HUB_HK.
+    tests:
+    - not_null
+    - relationships:
+        field: HUB_HK
+        to: '{{ ref(''DIM_EMPLOYEE_TEAM'') }}'
+  - name: TEAM_HUB_HK
+    description: Generated Gold column TEAM_HUB_HK.
+    tests:
+    - not_null
+    - relationships:
+        field: HUB_HK
+        to: '{{ ref(''DIM_TEAM'') }}'
+  - name: LDTS
+    description: Generated Gold column LDTS.
+  - name: RSRC
+    description: Generated Gold column RSRC.
+  - name: astra_source_sync_watermark
+    description: Generated Gold column astra_source_sync_watermark.
+  - name: created_by
+    description: Generated Gold column created_by.
+  - name: modified_by
+    description: Generated Gold column modified_by.
+  - name: created_date
+    description: Generated Gold column created_date.
+  - name: modified_date
+    description: Generated Gold column modified_date.
+- name: FACT_EMPLOYEE_SALARY
+  description: Gold fact generated from LINK_EMPLOYEE_SALARY and its approved Silver satellites; business
+    grain is LINK_HK.
+  config:
+    materialized: incremental
+    database: '{{ env_var(''DBT_SNOWFLAKE_GOLD_DATABASE'', env_var(''DBT_SNOWFLAKE_SILVER_DATABASE''))
+      }}'
+    schema: '{{ env_var(''DBT_SNOWFLAKE_GOLD_SCHEMA'', env_var(''DBT_SNOWFLAKE_SILVER_SCHEMA'')) }}'
+    tags:
+    - gold
+    - approved
+    unique_key: '"LINK_HK"'
+    incremental_strategy: merge
+    on_schema_change: fail
+    full_refresh: false
+  meta:
+    astra_generation_status: APPROVED
+    astra_confidence_score: 1.0
+    astra_confidence_reason: The approved Silver design is the governed source for this Gold model.
+    astra_load_strategy: INCREMENTAL_MERGE
+    astra_history_strategy: NONE
+    astra_business_grain:
+    - LINK_HK
+  columns:
+  - name: LINK_HK
+    description: Generated Gold column LINK_HK.
+    tests:
+    - not_null
+    - unique
+  - name: SALARY_HUB_HK
+    description: Generated Gold column SALARY_HUB_HK.
+    tests:
+    - not_null
+    - relationships:
+        field: HUB_HK
+        to: '{{ ref(''DIM_SALARY'') }}'
+  - name: EMPLOYEE_HUB_HK
+    description: Generated Gold column EMPLOYEE_HUB_HK.
+    tests:
+    - not_null
+    - relationships:
+        field: HUB_HK
+        to: '{{ ref(''DIM_EMPLOYEE'') }}'
+  - name: LDTS
+    description: Generated Gold column LDTS.
+  - name: RSRC
+    description: Generated Gold column RSRC.
+  - name: BASIC_SALARY
+    description: Generated Gold column BASIC_SALARY.
+  - name: BONUS
+    description: Generated Gold column BONUS.
+  - name: astra_source_sync_watermark
+    description: Generated Gold column astra_source_sync_watermark.
+  - name: created_by
+    description: Generated Gold column created_by.
+  - name: modified_by
+    description: Generated Gold column modified_by.
+  - name: created_date
+    description: Generated Gold column created_date.
+  - name: modified_date
+    description: Generated Gold column modified_date.
+- name: FACT_CURRENCY_SALARY
+  description: Gold fact generated from LINK_CURRENCY_SALARY and its approved Silver satellites; business
+    grain is LINK_HK.
+  config:
+    materialized: incremental
+    database: '{{ env_var(''DBT_SNOWFLAKE_GOLD_DATABASE'', env_var(''DBT_SNOWFLAKE_SILVER_DATABASE''))
+      }}'
+    schema: '{{ env_var(''DBT_SNOWFLAKE_GOLD_SCHEMA'', env_var(''DBT_SNOWFLAKE_SILVER_SCHEMA'')) }}'
+    tags:
+    - gold
+    - approved
+    unique_key: '"LINK_HK"'
+    incremental_strategy: merge
+    on_schema_change: fail
+    full_refresh: false
+  meta:
+    astra_generation_status: APPROVED
+    astra_confidence_score: 1.0
+    astra_confidence_reason: The approved Silver design is the governed source for this Gold model.
+    astra_load_strategy: INCREMENTAL_MERGE
+    astra_history_strategy: NONE
+    astra_business_grain:
+    - LINK_HK
+  columns:
+  - name: LINK_HK
+    description: Generated Gold column LINK_HK.
+    tests:
+    - not_null
+    - unique
+  - name: SALARY_HUB_HK
+    description: Generated Gold column SALARY_HUB_HK.
+    tests:
+    - not_null
+    - relationships:
+        field: HUB_HK
+        to: '{{ ref(''DIM_SALARY'') }}'
+  - name: CURRENCY_HUB_HK
+    description: Generated Gold column CURRENCY_HUB_HK.
+    tests:
+    - not_null
+    - relationships:
+        field: HUB_HK
+        to: '{{ ref(''DIM_CURRENCY'') }}'
+  - name: LDTS
+    description: Generated Gold column LDTS.
+  - name: RSRC
+    description: Generated Gold column RSRC.
+  - name: astra_source_sync_watermark
+    description: Generated Gold column astra_source_sync_watermark.
+  - name: created_by
+    description: Generated Gold column created_by.
+  - name: modified_by
+    description: Generated Gold column modified_by.
+  - name: created_date
+    description: Generated Gold column created_date.
+  - name: modified_date
+    description: Generated Gold column modified_date.
+- name: FACT_MANAGER_TEAM
+  description: Gold fact generated from LINK_MANAGER_TEAM and its approved Silver satellites; business
+    grain is LINK_HK.
+  config:
+    materialized: incremental
+    database: '{{ env_var(''DBT_SNOWFLAKE_GOLD_DATABASE'', env_var(''DBT_SNOWFLAKE_SILVER_DATABASE''))
+      }}'
+    schema: '{{ env_var(''DBT_SNOWFLAKE_GOLD_SCHEMA'', env_var(''DBT_SNOWFLAKE_SILVER_SCHEMA'')) }}'
+    tags:
+    - gold
+    - approved
+    unique_key: '"LINK_HK"'
+    incremental_strategy: merge
+    on_schema_change: fail
+    full_refresh: false
+  meta:
+    astra_generation_status: APPROVED
+    astra_confidence_score: 1.0
+    astra_confidence_reason: The approved Silver design is the governed source for this Gold model.
+    astra_load_strategy: INCREMENTAL_MERGE
+    astra_history_strategy: NONE
+    astra_business_grain:
+    - LINK_HK
+  columns:
+  - name: LINK_HK
+    description: Generated Gold column LINK_HK.
+    tests:
+    - not_null
+    - unique
+  - name: TEAM_HUB_HK
+    description: Generated Gold column TEAM_HUB_HK.
+    tests:
+    - not_null
+    - relationships:
+        field: HUB_HK
+        to: '{{ ref(''DIM_TEAM'') }}'
+  - name: MANAGER_HUB_HK
+    description: Generated Gold column MANAGER_HUB_HK.
+    tests:
+    - not_null
+    - relationships:
+        field: HUB_HK
+        to: '{{ ref(''DIM_MANAGER'') }}'
+  - name: LDTS
+    description: Generated Gold column LDTS.
+  - name: RSRC
+    description: Generated Gold column RSRC.
+  - name: astra_source_sync_watermark
+    description: Generated Gold column astra_source_sync_watermark.
+  - name: created_by
+    description: Generated Gold column created_by.
+  - name: modified_by
+    description: Generated Gold column modified_by.
+  - name: created_date
+    description: Generated Gold column created_date.
+  - name: modified_date
+    description: Generated Gold column modified_date.

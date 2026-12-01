@@ -1,0 +1,445 @@
+version: 2
+models:
+- name: HUB_CURRENCY
+  description: Raw Vault Hub sourced directly from BRONZE.CURRENCY_REF; grain is one row per distinct
+    approved business key (CURRENCY_CODE).
+  config:
+    materialized: incremental
+    alias: HUB_CURRENCY
+    unique_key: HUB_HK
+    incremental_strategy: append
+    on_schema_change: fail
+    table_format: iceberg
+    catalog: SNOWFLAKE
+    external_volume: SNOWFLAKE_MANAGED
+    tags:
+    - yaml_phase_2
+    - data_vault_hub
+    contract:
+      enforced: true
+  columns:
+  - name: HUB_HK
+    description: Deterministic SHA-256 Hub hash key derived from CURRENCY_CODE; identifies one durable
+      business entity and is referenced by Links and Satellites.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - unique
+  - name: CURRENCY_CODE
+    description: Approved business-key value for this model. ISO currency code.
+    data_type: VARCHAR(134217728)
+    quote: false
+    data_tests:
+    - not_null
+  - name: LDTS
+    description: Technical load timestamp for the Bronze record, used to order incremental loads and preserve
+      Data Vault history.
+    data_type: TIMESTAMP_NTZ
+    quote: false
+    data_tests:
+    - not_null
+  - name: RSRC
+    description: Record-source identifier naming the approved Bronze relation from which the Data Vault
+      row was derived.
+    data_type: VARCHAR
+    quote: false
+- name: HUB_DEPARTMENT
+  description: Raw Vault Hub sourced directly from BRONZE.DEPARTMENT; grain is one row per distinct approved
+    business key (DEPARTMENT_ID).
+  config:
+    materialized: incremental
+    alias: HUB_DEPARTMENT
+    unique_key: HUB_HK
+    incremental_strategy: append
+    on_schema_change: fail
+    table_format: iceberg
+    catalog: SNOWFLAKE
+    external_volume: SNOWFLAKE_MANAGED
+    tags:
+    - yaml_phase_2
+    - data_vault_hub
+    contract:
+      enforced: true
+  columns:
+  - name: HUB_HK
+    description: Deterministic SHA-256 Hub hash key derived from DEPARTMENT_ID; identifies one durable
+      business entity and is referenced by Links and Satellites.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - unique
+  - name: DEPARTMENT_ID
+    description: Approved business-key value for this model. Business identifier of the department (lookup
+      key into DEPARTMENT_REF).
+    data_type: NUMBER(38,0)
+    quote: false
+    data_tests:
+    - not_null
+  - name: LDTS
+    description: Technical load timestamp for the Bronze record, used to order incremental loads and preserve
+      Data Vault history.
+    data_type: TIMESTAMP_NTZ
+    quote: false
+    data_tests:
+    - not_null
+  - name: RSRC
+    description: Record-source identifier naming the approved Bronze relation from which the Data Vault
+      row was derived.
+    data_type: VARCHAR
+    quote: false
+- name: HUB_DEPARTMENT_REF
+  description: Raw Vault Hub sourced directly from BRONZE.DEPARTMENT_REF; grain is one row per distinct
+    approved business key (DEPARTMENT_ID).
+  config:
+    materialized: incremental
+    alias: HUB_DEPARTMENT_REF
+    unique_key: HUB_HK
+    incremental_strategy: append
+    on_schema_change: fail
+    table_format: iceberg
+    catalog: SNOWFLAKE
+    external_volume: SNOWFLAKE_MANAGED
+    tags:
+    - yaml_phase_2
+    - data_vault_hub
+    contract:
+      enforced: true
+  columns:
+  - name: HUB_HK
+    description: Deterministic SHA-256 Hub hash key derived from DEPARTMENT_ID; identifies one durable
+      business entity and is referenced by Links and Satellites.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - unique
+  - name: DEPARTMENT_ID
+    description: Approved business-key value for this model. Department identifier.
+    data_type: NUMBER(38,0)
+    quote: false
+    data_tests:
+    - not_null
+  - name: LDTS
+    description: Technical load timestamp for the Bronze record, used to order incremental loads and preserve
+      Data Vault history.
+    data_type: TIMESTAMP_NTZ
+    quote: false
+    data_tests:
+    - not_null
+  - name: RSRC
+    description: Record-source identifier naming the approved Bronze relation from which the Data Vault
+      row was derived.
+    data_type: VARCHAR
+    quote: false
+- name: HUB_EMPLOYEE
+  description: Raw Vault Hub sourced directly from BRONZE.EMPLOYEE; grain is one row per distinct approved
+    business key (ENO).
+  config:
+    materialized: incremental
+    alias: HUB_EMPLOYEE
+    unique_key: HUB_HK
+    incremental_strategy: append
+    on_schema_change: fail
+    table_format: iceberg
+    catalog: SNOWFLAKE
+    external_volume: SNOWFLAKE_MANAGED
+    tags:
+    - yaml_phase_2
+    - data_vault_hub
+    contract:
+      enforced: true
+  columns:
+  - name: HUB_HK
+    description: Deterministic SHA-256 Hub hash key derived from ENO; identifies one durable business
+      entity and is referenced by Links and Satellites.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - unique
+  - name: ENO
+    description: Approved business-key value for this model. Unique employee number.
+    data_type: NUMBER(38,0)
+    quote: false
+    data_tests:
+    - not_null
+  - name: LDTS
+    description: Technical load timestamp for the Bronze record, used to order incremental loads and preserve
+      Data Vault history.
+    data_type: TIMESTAMP_NTZ
+    quote: false
+    data_tests:
+    - not_null
+  - name: RSRC
+    description: Record-source identifier naming the approved Bronze relation from which the Data Vault
+      row was derived.
+    data_type: VARCHAR
+    quote: false
+- name: HUB_EMPLOYEE_PROJECT
+  description: Raw Vault Hub sourced directly from BRONZE.EMPLOYEE_PROJECT; grain is one row per distinct
+    approved business key (PROJECT_ID).
+  config:
+    materialized: incremental
+    alias: HUB_EMPLOYEE_PROJECT
+    unique_key: HUB_HK
+    incremental_strategy: append
+    on_schema_change: fail
+    table_format: iceberg
+    catalog: SNOWFLAKE
+    external_volume: SNOWFLAKE_MANAGED
+    tags:
+    - yaml_phase_2
+    - data_vault_hub
+    contract:
+      enforced: true
+  columns:
+  - name: HUB_HK
+    description: Deterministic SHA-256 Hub hash key derived from PROJECT_ID; identifies one durable business
+      entity and is referenced by Links and Satellites.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - unique
+  - name: PROJECT_ID
+    description: Approved business-key value for this model. Business identifier assigned to the project
+      (lookup key into PROJECT_REF).
+    data_type: NUMBER(38,0)
+    quote: false
+    data_tests:
+    - not_null
+  - name: LDTS
+    description: Technical load timestamp for the Bronze record, used to order incremental loads and preserve
+      Data Vault history.
+    data_type: TIMESTAMP_NTZ
+    quote: false
+    data_tests:
+    - not_null
+  - name: RSRC
+    description: Record-source identifier naming the approved Bronze relation from which the Data Vault
+      row was derived.
+    data_type: VARCHAR
+    quote: false
+- name: HUB_EMPLOYEE_TEAM
+  description: Raw Vault Hub sourced directly from BRONZE.EMPLOYEE_TEAM; grain is one row per distinct
+    approved business key (TEAM_ID).
+  config:
+    materialized: incremental
+    alias: HUB_EMPLOYEE_TEAM
+    unique_key: HUB_HK
+    incremental_strategy: append
+    on_schema_change: fail
+    table_format: iceberg
+    catalog: SNOWFLAKE
+    external_volume: SNOWFLAKE_MANAGED
+    tags:
+    - yaml_phase_2
+    - data_vault_hub
+    contract:
+      enforced: true
+  columns:
+  - name: HUB_HK
+    description: Deterministic SHA-256 Hub hash key derived from TEAM_ID; identifies one durable business
+      entity and is referenced by Links and Satellites.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - unique
+  - name: TEAM_ID
+    description: Approved business-key value for this model. Team the employee belongs to.
+    data_type: NUMBER(38,0)
+    quote: false
+    data_tests:
+    - not_null
+  - name: LDTS
+    description: Technical load timestamp for the Bronze record, used to order incremental loads and preserve
+      Data Vault history.
+    data_type: TIMESTAMP_NTZ
+    quote: false
+    data_tests:
+    - not_null
+  - name: RSRC
+    description: Record-source identifier naming the approved Bronze relation from which the Data Vault
+      row was derived.
+    data_type: VARCHAR
+    quote: false
+- name: HUB_MANAGER
+  description: Raw Vault Hub sourced directly from BRONZE.MANAGER; grain is one row per distinct approved
+    business key (MANAGER_ID).
+  config:
+    materialized: incremental
+    alias: HUB_MANAGER
+    unique_key: HUB_HK
+    incremental_strategy: append
+    on_schema_change: fail
+    table_format: iceberg
+    catalog: SNOWFLAKE
+    external_volume: SNOWFLAKE_MANAGED
+    tags:
+    - yaml_phase_2
+    - data_vault_hub
+    contract:
+      enforced: true
+  columns:
+  - name: HUB_HK
+    description: Deterministic SHA-256 Hub hash key derived from MANAGER_ID; identifies one durable business
+      entity and is referenced by Links and Satellites.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - unique
+  - name: MANAGER_ID
+    description: Approved business-key value for this model. Manager identifier.
+    data_type: NUMBER(38,0)
+    quote: false
+    data_tests:
+    - not_null
+  - name: LDTS
+    description: Technical load timestamp for the Bronze record, used to order incremental loads and preserve
+      Data Vault history.
+    data_type: TIMESTAMP_NTZ
+    quote: false
+    data_tests:
+    - not_null
+  - name: RSRC
+    description: Record-source identifier naming the approved Bronze relation from which the Data Vault
+      row was derived.
+    data_type: VARCHAR
+    quote: false
+- name: HUB_PROJECT_REF
+  description: Raw Vault Hub sourced directly from BRONZE.PROJECT_REF; grain is one row per distinct approved
+    business key (PROJECT_ID).
+  config:
+    materialized: incremental
+    alias: HUB_PROJECT_REF
+    unique_key: HUB_HK
+    incremental_strategy: append
+    on_schema_change: fail
+    table_format: iceberg
+    catalog: SNOWFLAKE
+    external_volume: SNOWFLAKE_MANAGED
+    tags:
+    - yaml_phase_2
+    - data_vault_hub
+    contract:
+      enforced: true
+  columns:
+  - name: HUB_HK
+    description: Deterministic SHA-256 Hub hash key derived from PROJECT_ID; identifies one durable business
+      entity and is referenced by Links and Satellites.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - unique
+  - name: PROJECT_ID
+    description: Approved business-key value for this model. Project identifier.
+    data_type: NUMBER(38,0)
+    quote: false
+    data_tests:
+    - not_null
+  - name: LDTS
+    description: Technical load timestamp for the Bronze record, used to order incremental loads and preserve
+      Data Vault history.
+    data_type: TIMESTAMP_NTZ
+    quote: false
+    data_tests:
+    - not_null
+  - name: RSRC
+    description: Record-source identifier naming the approved Bronze relation from which the Data Vault
+      row was derived.
+    data_type: VARCHAR
+    quote: false
+- name: HUB_SALARY
+  description: Raw Vault Hub sourced directly from BRONZE.SALARY; grain is one row per distinct approved
+    business key (ENO).
+  config:
+    materialized: incremental
+    alias: HUB_SALARY
+    unique_key: HUB_HK
+    incremental_strategy: append
+    on_schema_change: fail
+    table_format: iceberg
+    catalog: SNOWFLAKE
+    external_volume: SNOWFLAKE_MANAGED
+    tags:
+    - yaml_phase_2
+    - data_vault_hub
+    contract:
+      enforced: true
+  columns:
+  - name: HUB_HK
+    description: Deterministic SHA-256 Hub hash key derived from ENO; identifies one durable business
+      entity and is referenced by Links and Satellites.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - unique
+  - name: ENO
+    description: Approved business-key value for this model. Employee number used to link salary to an
+      employee.
+    data_type: NUMBER(38,0)
+    quote: false
+    data_tests:
+    - not_null
+  - name: LDTS
+    description: Technical load timestamp for the Bronze record, used to order incremental loads and preserve
+      Data Vault history.
+    data_type: TIMESTAMP_NTZ
+    quote: false
+    data_tests:
+    - not_null
+  - name: RSRC
+    description: Record-source identifier naming the approved Bronze relation from which the Data Vault
+      row was derived.
+    data_type: VARCHAR
+    quote: false
+- name: HUB_TEAM
+  description: Raw Vault Hub sourced directly from BRONZE.TEAM; grain is one row per distinct approved
+    business key (TEAM_ID).
+  config:
+    materialized: incremental
+    alias: HUB_TEAM
+    unique_key: HUB_HK
+    incremental_strategy: append
+    on_schema_change: fail
+    table_format: iceberg
+    catalog: SNOWFLAKE
+    external_volume: SNOWFLAKE_MANAGED
+    tags:
+    - yaml_phase_2
+    - data_vault_hub
+    contract:
+      enforced: true
+  columns:
+  - name: HUB_HK
+    description: Deterministic SHA-256 Hub hash key derived from TEAM_ID; identifies one durable business
+      entity and is referenced by Links and Satellites.
+    data_type: VARCHAR
+    quote: false
+    data_tests:
+    - not_null
+    - unique
+  - name: TEAM_ID
+    description: Approved business-key value for this model. Team (group) identifier.
+    data_type: NUMBER(38,0)
+    quote: false
+    data_tests:
+    - not_null
+  - name: LDTS
+    description: Technical load timestamp for the Bronze record, used to order incremental loads and preserve
+      Data Vault history.
+    data_type: TIMESTAMP_NTZ
+    quote: false
+    data_tests:
+    - not_null
+  - name: RSRC
+    description: Record-source identifier naming the approved Bronze relation from which the Data Vault
+      row was derived.
+    data_type: VARCHAR
+    quote: false
