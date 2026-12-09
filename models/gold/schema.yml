@@ -1,0 +1,710 @@
+version: 2
+models:
+- name: DIM_EMPLOYEE
+  description: Employee is a core conformed entity keyed by ENO. Employee descriptive attributes and address
+    attributes are both at the employee business-key grain, so they are safely modeled in one SCD2 dimension
+    without joining any one-to-many link table.
+  config:
+    materialized: incremental
+    database: '{{ env_var(''DBT_SNOWFLAKE_GOLD_DATABASE'', env_var(''DBT_SNOWFLAKE_SILVER_DATABASE''))
+      }}'
+    schema: '{{ env_var(''DBT_SNOWFLAKE_GOLD_SCHEMA'', env_var(''DBT_SNOWFLAKE_SILVER_SCHEMA'')) }}'
+    tags:
+    - gold
+    - approved
+    unique_key: '"astra_scd2_key"'
+    incremental_strategy: merge
+    on_schema_change: fail
+    full_refresh: false
+  meta:
+    astra_generation_status: APPROVED
+    astra_confidence_score: 1.0
+    astra_confidence_reason: The approved Silver design is the governed source for this Gold model.
+    astra_load_strategy: INCREMENTAL_MERGE
+    astra_history_strategy: SCD2
+    astra_business_grain:
+    - ENO
+    astra_rationale: Employee is a core conformed entity keyed by ENO. Employee descriptive attributes
+      and address attributes are both at the employee business-key grain, so they are safely modeled in
+      one SCD2 dimension without joining any one-to-many link table.
+  columns:
+  - name: EMPLOYEE_HK
+    description: HUB_EMPLOYEE.HUB_HK - Deterministic employee surrogate key inherited from the governed
+      Silver hub hash key.
+  - name: ENO
+    description: HUB_EMPLOYEE.ENO - Approved employee business key.
+    tests:
+    - not_null
+  - name: ENAME
+    description: SAT_EMPLOYEE.ENAME - Employee name descriptive attribute.
+  - name: EMAIL
+    description: SAT_EMPLOYEE.EMAIL - Employee email descriptive attribute.
+  - name: JOIN_DATE
+    description: SAT_EMPLOYEE.JOIN_DATE - Employee join date retained as an employee descriptive attribute.
+  - name: ADDRESS_LINE
+    description: SAT_ADDRESS.ADDRESS_LINE - Employee address line at employee grain.
+  - name: CITY
+    description: SAT_ADDRESS.CITY - Employee city at employee grain.
+  - name: STATE_PROVINCE
+    description: SAT_ADDRESS.STATE_PROVINCE - Employee state or province at employee grain.
+  - name: COUNTRY
+    description: SAT_ADDRESS.COUNTRY - Employee country at employee grain.
+  - name: astra_source_sync_watermark
+    description: Generated Gold column astra_source_sync_watermark.
+  - name: created_by
+    description: Generated Gold column created_by.
+  - name: modified_by
+    description: Generated Gold column modified_by.
+  - name: created_date
+    description: Generated Gold column created_date.
+  - name: modified_date
+    description: Generated Gold column modified_date.
+  - name: astra_scd2_key
+    description: Generated Gold column astra_scd2_key.
+    tests:
+    - not_null
+    - unique
+  - name: astra_record_hash
+    description: Generated Gold column astra_record_hash.
+    tests:
+    - not_null
+  - name: astra_valid_from
+    description: Generated Gold column astra_valid_from.
+    tests:
+    - not_null
+  - name: astra_valid_to
+    description: Generated Gold column astra_valid_to.
+  - name: astra_is_current
+    description: Generated Gold column astra_is_current.
+    tests:
+    - not_null
+    - accepted_values:
+        values:
+        - true
+        - false
+- name: DIM_DEPARTMENT
+  description: Department is a reusable conformed dimension keyed by DEPARTMENT_ID. Manager assignment
+    is intentionally excluded because it belongs to the employee-department relationship payload, not
+    the department entity grain.
+  config:
+    materialized: incremental
+    database: '{{ env_var(''DBT_SNOWFLAKE_GOLD_DATABASE'', env_var(''DBT_SNOWFLAKE_SILVER_DATABASE''))
+      }}'
+    schema: '{{ env_var(''DBT_SNOWFLAKE_GOLD_SCHEMA'', env_var(''DBT_SNOWFLAKE_SILVER_SCHEMA'')) }}'
+    tags:
+    - gold
+    - approved
+    unique_key: '"astra_scd2_key"'
+    incremental_strategy: merge
+    on_schema_change: fail
+    full_refresh: false
+  meta:
+    astra_generation_status: APPROVED
+    astra_confidence_score: 1.0
+    astra_confidence_reason: The approved Silver design is the governed source for this Gold model.
+    astra_load_strategy: INCREMENTAL_MERGE
+    astra_history_strategy: SCD2
+    astra_business_grain:
+    - DEPARTMENT_ID
+    astra_rationale: Department is a reusable conformed dimension keyed by DEPARTMENT_ID. Manager assignment
+      is intentionally excluded because it belongs to the employee-department relationship payload, not
+      the department entity grain.
+  columns:
+  - name: DEPARTMENT_HK
+    description: HUB_DEPARTMENT.HUB_HK - Deterministic department surrogate key inherited from the governed
+      Silver hub hash key.
+  - name: DEPARTMENT_ID
+    description: HUB_DEPARTMENT.DEPARTMENT_ID - Approved department business key.
+    tests:
+    - not_null
+  - name: DEPARTMENT_NAME
+    description: SAT_DEPARTMENT.DEPARTMENT_NAME - Department name descriptive attribute.
+  - name: LOCATION
+    description: SAT_DEPARTMENT.LOCATION - Department location descriptive attribute.
+  - name: astra_source_sync_watermark
+    description: Generated Gold column astra_source_sync_watermark.
+  - name: created_by
+    description: Generated Gold column created_by.
+  - name: modified_by
+    description: Generated Gold column modified_by.
+  - name: created_date
+    description: Generated Gold column created_date.
+  - name: modified_date
+    description: Generated Gold column modified_date.
+  - name: astra_scd2_key
+    description: Generated Gold column astra_scd2_key.
+    tests:
+    - not_null
+    - unique
+  - name: astra_record_hash
+    description: Generated Gold column astra_record_hash.
+    tests:
+    - not_null
+  - name: astra_valid_from
+    description: Generated Gold column astra_valid_from.
+    tests:
+    - not_null
+  - name: astra_valid_to
+    description: Generated Gold column astra_valid_to.
+  - name: astra_is_current
+    description: Generated Gold column astra_is_current.
+    tests:
+    - not_null
+    - accepted_values:
+        values:
+        - true
+        - false
+- name: DIM_PROJECT
+  description: Project is a reusable conformed dimension keyed by PROJECT_ID. Employee-specific project
+    role and start date are excluded because they belong to the employee-project assignment relationship
+    grain.
+  config:
+    materialized: incremental
+    database: '{{ env_var(''DBT_SNOWFLAKE_GOLD_DATABASE'', env_var(''DBT_SNOWFLAKE_SILVER_DATABASE''))
+      }}'
+    schema: '{{ env_var(''DBT_SNOWFLAKE_GOLD_SCHEMA'', env_var(''DBT_SNOWFLAKE_SILVER_SCHEMA'')) }}'
+    tags:
+    - gold
+    - approved
+    unique_key: '"astra_scd2_key"'
+    incremental_strategy: merge
+    on_schema_change: fail
+    full_refresh: false
+  meta:
+    astra_generation_status: APPROVED
+    astra_confidence_score: 1.0
+    astra_confidence_reason: The approved Silver design is the governed source for this Gold model.
+    astra_load_strategy: INCREMENTAL_MERGE
+    astra_history_strategy: SCD2
+    astra_business_grain:
+    - PROJECT_ID
+    astra_rationale: Project is a reusable conformed dimension keyed by PROJECT_ID. Employee-specific
+      project role and start date are excluded because they belong to the employee-project assignment
+      relationship grain.
+  columns:
+  - name: PROJECT_HK
+    description: HUB_PROJECT.HUB_HK - Deterministic project surrogate key inherited from the governed
+      Silver hub hash key.
+  - name: PROJECT_ID
+    description: HUB_PROJECT.PROJECT_ID - Approved project business key.
+    tests:
+    - not_null
+  - name: PROJECT_NAME
+    description: SAT_PROJECT.PROJECT_NAME - Project name descriptive attribute.
+  - name: astra_source_sync_watermark
+    description: Generated Gold column astra_source_sync_watermark.
+  - name: created_by
+    description: Generated Gold column created_by.
+  - name: modified_by
+    description: Generated Gold column modified_by.
+  - name: created_date
+    description: Generated Gold column created_date.
+  - name: modified_date
+    description: Generated Gold column modified_date.
+  - name: astra_scd2_key
+    description: Generated Gold column astra_scd2_key.
+    tests:
+    - not_null
+    - unique
+  - name: astra_record_hash
+    description: Generated Gold column astra_record_hash.
+    tests:
+    - not_null
+  - name: astra_valid_from
+    description: Generated Gold column astra_valid_from.
+    tests:
+    - not_null
+  - name: astra_valid_to
+    description: Generated Gold column astra_valid_to.
+  - name: astra_is_current
+    description: Generated Gold column astra_is_current.
+    tests:
+    - not_null
+    - accepted_values:
+        values:
+        - true
+        - false
+- name: DIM_DATE
+  description: A static conformed date dimension is warranted because governed Silver contains multiple
+    DATE business columns including EFFECTIVE_DATE, JOIN_DATE, and START_DATE. The dimension is kept at
+    one row per calendar date and avoids invented descriptive date attributes not present in Silver.
+  config:
+    materialized: incremental
+    database: '{{ env_var(''DBT_SNOWFLAKE_GOLD_DATABASE'', env_var(''DBT_SNOWFLAKE_SILVER_DATABASE''))
+      }}'
+    schema: '{{ env_var(''DBT_SNOWFLAKE_GOLD_SCHEMA'', env_var(''DBT_SNOWFLAKE_SILVER_SCHEMA'')) }}'
+    tags:
+    - gold
+    - approved
+    unique_key: '"DATE_VALUE"'
+    incremental_strategy: merge
+    on_schema_change: fail
+    full_refresh: false
+  meta:
+    astra_generation_status: APPROVED
+    astra_confidence_score: 1.0
+    astra_confidence_reason: The approved Silver design is the governed source for this Gold model.
+    astra_load_strategy: INCREMENTAL_MERGE
+    astra_history_strategy: NONE
+    astra_business_grain:
+    - DATE_VALUE
+    astra_rationale: A static conformed date dimension is warranted because governed Silver contains multiple
+      DATE business columns including EFFECTIVE_DATE, JOIN_DATE, and START_DATE. The dimension is kept
+      at one row per calendar date and avoids invented descriptive date attributes not present in Silver.
+    astra_breaking_changes:
+    - change_type: COLUMN_ADDED
+      target: DIM_DATE
+      reason: Added conformed date dimension because Gold facts include DATE grain and DATE foreign-key
+        columns sourced from governed Silver.
+  columns:
+  - name: DATE_SK
+    description: SAT_SALARY.EFFECTIVE_DATE - Deterministic date surrogate key derived from EFFECTIVE_DATE
+      as YYYYMMDD and conformed for all Silver date business columns.
+  - name: DATE_VALUE
+    description: SAT_SALARY.EFFECTIVE_DATE - Calendar date business key sourced from governed Silver date
+      values.
+    tests:
+    - not_null
+    - unique
+  - name: astra_source_sync_watermark
+    description: Generated Gold column astra_source_sync_watermark.
+  - name: created_by
+    description: Generated Gold column created_by.
+  - name: modified_by
+    description: Generated Gold column modified_by.
+  - name: created_date
+    description: Generated Gold column created_date.
+  - name: modified_date
+    description: Generated Gold column modified_date.
+- name: FACT_EMPLOYEE_SALARY
+  description: Salary is modeled as an effective-dated employee snapshot fact driven by SAT_SALARY, the
+    Silver satellite containing the salary measures. Salary amounts are semi-additive because they are
+    valid as of an effective date and should not be summed across time without an explicit time-window
+    rule.
+  config:
+    materialized: incremental
+    database: '{{ env_var(''DBT_SNOWFLAKE_GOLD_DATABASE'', env_var(''DBT_SNOWFLAKE_SILVER_DATABASE''))
+      }}'
+    schema: '{{ env_var(''DBT_SNOWFLAKE_GOLD_SCHEMA'', env_var(''DBT_SNOWFLAKE_SILVER_SCHEMA'')) }}'
+    tags:
+    - gold
+    - approved
+    unique_key:
+    - '"EMPLOYEE_HK"'
+    - '"EFFECTIVE_DATE_SK"'
+    incremental_strategy: merge
+    on_schema_change: fail
+    full_refresh: false
+  meta:
+    astra_generation_status: APPROVED
+    astra_confidence_score: 1.0
+    astra_confidence_reason: The approved Silver design is the governed source for this Gold model.
+    astra_load_strategy: INCREMENTAL_MERGE
+    astra_history_strategy: NONE
+    astra_business_grain:
+    - EMPLOYEE_HK
+    - EFFECTIVE_DATE_SK
+    astra_rationale: Salary is modeled as an effective-dated employee snapshot fact driven by SAT_SALARY,
+      the Silver satellite containing the salary measures. Salary amounts are semi-additive because they
+      are valid as of an effective date and should not be summed across time without an explicit time-window
+      rule.
+    astra_breaking_changes:
+    - change_type: COLUMN_ADDED
+      target: FACT_EMPLOYEE_SALARY.EFFECTIVE_DATE_SK
+      reason: Added conformed date foreign key because the salary fact has an effective-date grain.
+  columns:
+  - name: EMPLOYEE_HK
+    description: SAT_SALARY.HUB_HK - Foreign key to DIM_EMPLOYEE sourced from the salary satellite parent
+      hub hash key.
+    meta:
+      astra_role: FK
+      astra_additivity: NON_ADDITIVE
+    tests:
+    - not_null
+    - relationships:
+        field: EMPLOYEE_HK
+        to: '{{ ref(''DIM_EMPLOYEE'') }}'
+  - name: EFFECTIVE_DATE_SK
+    description: SAT_SALARY.EFFECTIVE_DATE - Foreign key to DIM_DATE derived deterministically from the
+      salary effective date.
+    meta:
+      astra_role: FK
+      astra_additivity: NON_ADDITIVE
+    tests:
+    - not_null
+  - name: ENO
+    description: HUB_EMPLOYEE.ENO - Employee business key exposed for traceability.
+    meta:
+      astra_role: BUSINESS_KEY
+      astra_additivity: NON_ADDITIVE
+  - name: EFFECTIVE_DATE
+    description: SAT_SALARY.EFFECTIVE_DATE - Effective date defining the salary snapshot grain.
+    meta:
+      astra_role: ATTRIBUTE
+      astra_additivity: NON_ADDITIVE
+  - name: BASIC_SALARY
+    description: SAT_SALARY.BASIC_SALARY - Basic salary amount; semi-additive across time because it is
+      effective-dated.
+    meta:
+      astra_role: MEASURE
+      astra_additivity: SEMI_ADDITIVE
+  - name: BONUS
+    description: SAT_SALARY.BONUS - Bonus amount; semi-additive across time because it is stored with
+      the salary effective date.
+    meta:
+      astra_role: MEASURE
+      astra_additivity: SEMI_ADDITIVE
+  - name: CURRENCY
+    description: SAT_SALARY.CURRENCY - Currency code associated with the salary snapshot.
+    meta:
+      astra_role: ATTRIBUTE
+      astra_additivity: NON_ADDITIVE
+  - name: astra_source_sync_watermark
+    description: Generated Gold column astra_source_sync_watermark.
+  - name: created_by
+    description: Generated Gold column created_by.
+  - name: modified_by
+    description: Generated Gold column modified_by.
+  - name: created_date
+    description: Generated Gold column created_date.
+  - name: modified_date
+    description: Generated Gold column modified_date.
+  tests:
+  - astra_unique_combination_of_columns:
+      combination_of_columns:
+      - EMPLOYEE_HK
+      - EFFECTIVE_DATE_SK
+- name: FACT_EMPLOYEE_DEPARTMENT_ASSIGNMENT
+  description: Employee-to-department is a relationship grain represented by a Silver link with relationship
+    payload manager name. It is modeled as a relationship fact with conformed employee and department
+    foreign keys rather than being embedded in either dimension, preserving dimension uniqueness. The
+    event flag is a non-additive relationship-presence measure and is not pre-aggregated.
+  config:
+    materialized: incremental
+    database: '{{ env_var(''DBT_SNOWFLAKE_GOLD_DATABASE'', env_var(''DBT_SNOWFLAKE_SILVER_DATABASE''))
+      }}'
+    schema: '{{ env_var(''DBT_SNOWFLAKE_GOLD_SCHEMA'', env_var(''DBT_SNOWFLAKE_SILVER_SCHEMA'')) }}'
+    tags:
+    - gold
+    - approved
+    unique_key: '"EMPLOYEE_DEPARTMENT_LINK_HK"'
+    incremental_strategy: merge
+    on_schema_change: fail
+    full_refresh: false
+  meta:
+    astra_generation_status: APPROVED
+    astra_confidence_score: 1.0
+    astra_confidence_reason: The approved Silver design is the governed source for this Gold model.
+    astra_load_strategy: INCREMENTAL_MERGE
+    astra_history_strategy: NONE
+    astra_business_grain:
+    - EMPLOYEE_DEPARTMENT_LINK_HK
+    astra_rationale: Employee-to-department is a relationship grain represented by a Silver link with
+      relationship payload manager name. It is modeled as a relationship fact with conformed employee
+      and department foreign keys rather than being embedded in either dimension, preserving dimension
+      uniqueness. The event flag is a non-additive relationship-presence measure and is not pre-aggregated.
+  columns:
+  - name: EMPLOYEE_DEPARTMENT_LINK_HK
+    description: SAT_LINK_EMPLOYEE_DEPARTMENT.LINK_HK - Deterministic relationship hash key defining the
+      employee-department assignment grain.
+    meta:
+      astra_role: BUSINESS_KEY
+      astra_additivity: NON_ADDITIVE
+    tests:
+    - not_null
+    - unique
+  - name: EMPLOYEE_HK
+    description: LINK_EMPLOYEE_DEPARTMENT.EMPLOYEE_HUB_HK - Foreign key to DIM_EMPLOYEE.
+    meta:
+      astra_role: FK
+      astra_additivity: NON_ADDITIVE
+    tests:
+    - not_null
+    - relationships:
+        field: EMPLOYEE_HK
+        to: '{{ ref(''DIM_EMPLOYEE'') }}'
+  - name: DEPARTMENT_HK
+    description: LINK_EMPLOYEE_DEPARTMENT.DEPARTMENT_HUB_HK - Foreign key to DIM_DEPARTMENT.
+    meta:
+      astra_role: FK
+      astra_additivity: NON_ADDITIVE
+    tests:
+    - not_null
+    - relationships:
+        field: DEPARTMENT_HK
+        to: '{{ ref(''DIM_DEPARTMENT'') }}'
+  - name: ENO
+    description: HUB_EMPLOYEE.ENO - Employee business key exposed for traceability.
+    meta:
+      astra_role: BUSINESS_KEY
+      astra_additivity: NON_ADDITIVE
+  - name: DEPARTMENT_ID
+    description: HUB_DEPARTMENT.DEPARTMENT_ID - Department business key exposed for traceability.
+    meta:
+      astra_role: BUSINESS_KEY
+      astra_additivity: NON_ADDITIVE
+  - name: MANAGER_NAME
+    description: SAT_LINK_EMPLOYEE_DEPARTMENT.MANAGER_NAME - Manager name is payload on the employee-department
+      relationship, not a department-only attribute.
+    meta:
+      astra_role: ATTRIBUTE
+      astra_additivity: NON_ADDITIVE
+  - name: ASSIGNMENT_EVENT_FLAG
+    description: LINK_EMPLOYEE_DEPARTMENT.LINK_HK - Non-additive link-presence measure indicating an employee-department
+      assignment event at the relationship grain without applying a synthetic count.
+    meta:
+      astra_role: MEASURE
+      astra_additivity: NON_ADDITIVE
+  - name: astra_source_sync_watermark
+    description: Generated Gold column astra_source_sync_watermark.
+  - name: created_by
+    description: Generated Gold column created_by.
+  - name: modified_by
+    description: Generated Gold column modified_by.
+  - name: created_date
+    description: Generated Gold column created_date.
+  - name: modified_date
+    description: Generated Gold column modified_date.
+- name: FACT_EMPLOYEE_PROJECT_ASSIGNMENT
+  description: Employee-to-project is a many-to-many relationship with payload attributes project role
+    and start date. It is modeled as a relationship fact with employee, project, and conformed start-date
+    foreign keys to preserve both dimension integrity and assignment-level detail. The event flag is a
+    non-additive relationship-presence measure and is not pre-aggregated.
+  config:
+    materialized: incremental
+    database: '{{ env_var(''DBT_SNOWFLAKE_GOLD_DATABASE'', env_var(''DBT_SNOWFLAKE_SILVER_DATABASE''))
+      }}'
+    schema: '{{ env_var(''DBT_SNOWFLAKE_GOLD_SCHEMA'', env_var(''DBT_SNOWFLAKE_SILVER_SCHEMA'')) }}'
+    tags:
+    - gold
+    - approved
+    unique_key: '"EMPLOYEE_PROJECT_LINK_HK"'
+    incremental_strategy: merge
+    on_schema_change: fail
+    full_refresh: false
+  meta:
+    astra_generation_status: APPROVED
+    astra_confidence_score: 1.0
+    astra_confidence_reason: The approved Silver design is the governed source for this Gold model.
+    astra_load_strategy: INCREMENTAL_MERGE
+    astra_history_strategy: NONE
+    astra_business_grain:
+    - EMPLOYEE_PROJECT_LINK_HK
+    astra_rationale: Employee-to-project is a many-to-many relationship with payload attributes project
+      role and start date. It is modeled as a relationship fact with employee, project, and conformed
+      start-date foreign keys to preserve both dimension integrity and assignment-level detail. The event
+      flag is a non-additive relationship-presence measure and is not pre-aggregated.
+    astra_breaking_changes:
+    - change_type: COLUMN_ADDED
+      target: FACT_EMPLOYEE_PROJECT_ASSIGNMENT.START_DATE_SK
+      reason: Added conformed date foreign key for the governed Silver project assignment START_DATE business
+        column.
+  columns:
+  - name: EMPLOYEE_PROJECT_LINK_HK
+    description: SAT_LINK_EMPLOYEE_PROJECT.LINK_HK - Deterministic relationship hash key defining the
+      employee-project assignment grain.
+    meta:
+      astra_role: BUSINESS_KEY
+      astra_additivity: NON_ADDITIVE
+    tests:
+    - not_null
+    - unique
+  - name: EMPLOYEE_HK
+    description: LINK_EMPLOYEE_PROJECT.EMPLOYEE_HUB_HK - Foreign key to DIM_EMPLOYEE.
+    meta:
+      astra_role: FK
+      astra_additivity: NON_ADDITIVE
+    tests:
+    - not_null
+    - relationships:
+        field: EMPLOYEE_HK
+        to: '{{ ref(''DIM_EMPLOYEE'') }}'
+  - name: PROJECT_HK
+    description: LINK_EMPLOYEE_PROJECT.PROJECT_HUB_HK - Foreign key to DIM_PROJECT.
+    meta:
+      astra_role: FK
+      astra_additivity: NON_ADDITIVE
+    tests:
+    - not_null
+    - relationships:
+        field: PROJECT_HK
+        to: '{{ ref(''DIM_PROJECT'') }}'
+  - name: START_DATE_SK
+    description: SAT_LINK_EMPLOYEE_PROJECT.START_DATE - Foreign key to DIM_DATE derived deterministically
+      from the project assignment start date.
+    meta:
+      astra_role: FK
+      astra_additivity: NON_ADDITIVE
+  - name: ENO
+    description: HUB_EMPLOYEE.ENO - Employee business key exposed for traceability.
+    meta:
+      astra_role: BUSINESS_KEY
+      astra_additivity: NON_ADDITIVE
+  - name: PROJECT_ID
+    description: HUB_PROJECT.PROJECT_ID - Project business key exposed for traceability.
+    meta:
+      astra_role: BUSINESS_KEY
+      astra_additivity: NON_ADDITIVE
+  - name: PROJECT_ROLE
+    description: SAT_LINK_EMPLOYEE_PROJECT.PROJECT_ROLE - Role performed by the employee on the project
+      at assignment grain.
+    meta:
+      astra_role: ATTRIBUTE
+      astra_additivity: NON_ADDITIVE
+  - name: START_DATE
+    description: SAT_LINK_EMPLOYEE_PROJECT.START_DATE - Project assignment start date at employee-project
+      relationship grain.
+    meta:
+      astra_role: ATTRIBUTE
+      astra_additivity: NON_ADDITIVE
+  - name: ASSIGNMENT_EVENT_FLAG
+    description: LINK_EMPLOYEE_PROJECT.LINK_HK - Non-additive link-presence measure indicating an employee-project
+      assignment event at the relationship grain without applying a synthetic count.
+    meta:
+      astra_role: MEASURE
+      astra_additivity: NON_ADDITIVE
+  - name: astra_source_sync_watermark
+    description: Generated Gold column astra_source_sync_watermark.
+  - name: created_by
+    description: Generated Gold column created_by.
+  - name: modified_by
+    description: Generated Gold column modified_by.
+  - name: created_date
+    description: Generated Gold column created_date.
+  - name: modified_date
+    description: Generated Gold column modified_date.
+- name: VW_EMPREPORT
+  description: Joins Gold employee, department assignment, department, salary, project assignment, and
+    project models to serve EmpReport. Because salary history and project assignments can both be one-to-many
+    from employee, the salary measure is aggregated with MAX at the explicit report view grain while descriptive
+    columns remain part of the grain to avoid unsafe fan-out of unaggregated measures.
+  config:
+    materialized: view
+    database: '{{ env_var(''DBT_SNOWFLAKE_GOLD_DATABASE'', env_var(''DBT_SNOWFLAKE_SILVER_DATABASE''))
+      }}'
+    schema: '{{ env_var(''DBT_SNOWFLAKE_GOLD_SCHEMA'', env_var(''DBT_SNOWFLAKE_SILVER_SCHEMA'')) }}'
+    tags:
+    - gold
+    - approved
+    - report
+  meta:
+    astra_generation_status: APPROVED
+    astra_confidence_score: 1.0
+    astra_confidence_reason: The approved Silver design is the governed source for this Gold model.
+    astra_load_strategy: VIEW
+    astra_history_strategy: NONE
+    astra_business_grain:
+    - EMPLOYEE_HK
+    - EMPLOYEE_DEPARTMENT_LINK_HK
+    - EMPLOYEE_PROJECT_LINK_HK
+    - ENO
+    - ENAME
+    - CITY
+    - COUNTRY
+    - DEPARTMENT_NAME
+    - MANAGER_NAME
+    - CURRENCY
+    - PROJECT_NAME
+    - PROJECT_ROLE
+    astra_rationale: Joins Gold employee, department assignment, department, salary, project assignment,
+      and project models to serve EmpReport. Because salary history and project assignments can both be
+      one-to-many from employee, the salary measure is aggregated with MAX at the explicit report view
+      grain while descriptive columns remain part of the grain to avoid unsafe fan-out of unaggregated
+      measures.
+    astra_breaking_changes:
+    - change_type: GRAIN_CHANGE
+      target: VW_EMPREPORT
+      reason: The requested report grain is employee number, but department assignments, project assignments,
+        and salary effective-dated records can contain multiple rows per employee. The report view exposes
+        an explicit employee-department-project-currency descriptive grain rather than hiding fan-out.
+    - change_type: AGGREGATION_APPLIED
+      target: VW_EMPREPORT.BASIC_SALARY
+      reason: BASIC_SALARY is aggregated with MAX at the report view grain so the report view does not
+        expose unaggregated measures while joining multiple fact models.
+    astra_aggregations:
+      BASIC_SALARY: MAX
+  columns:
+  - name: EMPLOYEE_HK
+    description: DIM_EMPLOYEE.EMPLOYEE_HK - Employee dimension key used as the primary report join key.
+    tests:
+    - not_null
+  - name: EMPLOYEE_DEPARTMENT_LINK_HK
+    description: FACT_EMPLOYEE_DEPARTMENT_ASSIGNMENT.EMPLOYEE_DEPARTMENT_LINK_HK - Department assignment
+      grain key retained to make the view grain explicit.
+    tests:
+    - not_null
+  - name: EMPLOYEE_PROJECT_LINK_HK
+    description: FACT_EMPLOYEE_PROJECT_ASSIGNMENT.EMPLOYEE_PROJECT_LINK_HK - Project assignment grain
+      key retained to make the view grain explicit.
+    tests:
+    - not_null
+  - name: ENO
+    description: DIM_EMPLOYEE.ENO - Employee number requested by the report.
+    tests:
+    - not_null
+  - name: ENAME
+    description: DIM_EMPLOYEE.ENAME - Employee name requested by the report.
+    tests:
+    - not_null
+  - name: CITY
+    description: DIM_EMPLOYEE.CITY - Employee city requested by the report.
+    tests:
+    - not_null
+  - name: COUNTRY
+    description: DIM_EMPLOYEE.COUNTRY - Employee country requested by the report.
+    tests:
+    - not_null
+  - name: DEPARTMENT_NAME
+    description: DIM_DEPARTMENT.DEPARTMENT_NAME - Department name requested by the report.
+    tests:
+    - not_null
+  - name: MANAGER_NAME
+    description: FACT_EMPLOYEE_DEPARTMENT_ASSIGNMENT.MANAGER_NAME - Manager name requested by the report
+      and sourced from the employee-department relationship fact.
+    tests:
+    - not_null
+  - name: BASIC_SALARY
+    description: MAX(BASIC_SALARY) - Basic salary requested by the report; aggregated with MAX at the
+      explicit report view grain to prevent unaggregated measure fan-out across multiple fact joins.
+    meta:
+      astra_role: MEASURE
+      astra_aggregation: MAX
+  - name: CURRENCY
+    description: FACT_EMPLOYEE_SALARY.CURRENCY - Salary currency requested by the report and retained
+      as part of the report view grain.
+    tests:
+    - not_null
+  - name: PROJECT_NAME
+    description: DIM_PROJECT.PROJECT_NAME - Project name requested by the report.
+    tests:
+    - not_null
+  - name: PROJECT_ROLE
+    description: FACT_EMPLOYEE_PROJECT_ASSIGNMENT.PROJECT_ROLE - Project role requested by the report
+      and sourced from the employee-project assignment relationship fact.
+    tests:
+    - not_null
+  - name: astra_source_sync_watermark
+    description: Generated Gold column astra_source_sync_watermark.
+  - name: created_by
+    description: Generated Gold column created_by.
+  - name: modified_by
+    description: Generated Gold column modified_by.
+  - name: created_date
+    description: Generated Gold column created_date.
+  - name: modified_date
+    description: Generated Gold column modified_date.
+  tests:
+  - astra_unique_combination_of_columns:
+      combination_of_columns:
+      - EMPLOYEE_HK
+      - EMPLOYEE_DEPARTMENT_LINK_HK
+      - EMPLOYEE_PROJECT_LINK_HK
+      - ENO
+      - ENAME
+      - CITY
+      - COUNTRY
+      - DEPARTMENT_NAME
+      - MANAGER_NAME
+      - CURRENCY
+      - PROJECT_NAME
+      - PROJECT_ROLE
