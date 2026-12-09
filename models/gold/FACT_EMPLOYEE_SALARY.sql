@@ -1,0 +1,67 @@
+-- [DESIGN RATIONALE] Salary is modeled as an employee and effective-date measurement fact driven by SAT_SALARY rather than the employee hub. BASIC_SALARY and BONUS are effective-dated employee compensation measures and are marked semi-additive because they should not be freely summed across effective dates.
+-- Astra incremental fact: merge by declared grain
+WITH fact_source AS (
+    WITH
+    base_src AS (
+        SELECT * FROM {{ ref('SAT_SALARY') }}
+        QUALIFY ROW_NUMBER() OVER (
+            PARTITION BY "HUB_HK", "EFFECTIVE_DATE" ORDER BY "LDTS" DESC, "HASHDIFF" DESC
+        ) = 1
+    ),
+    src_1 AS (
+        SELECT * FROM {{ ref('HUB_EMPLOYEE') }}
+    )
+    SELECT
+        base_src."HUB_HK" AS "EMPLOYEE_HK",
+        TRY_CAST(TO_CHAR(base_src."EFFECTIVE_DATE", 'YYYYMMDD') AS NUMBER(8,0)) AS "EFFECTIVE_DATE_SK",
+        TRY_CAST(src_1."ENO" AS NUMBER(38,0)) AS "ENO",
+        TRY_CAST(base_src."EFFECTIVE_DATE" AS DATE) AS "EFFECTIVE_DATE",
+        base_src."CURRENCY" AS "CURRENCY",
+        TRY_CAST(base_src."BASIC_SALARY" AS NUMBER(18,2)) AS "BASIC_SALARY",
+        TRY_CAST(base_src."BONUS" AS NUMBER(18,2)) AS "BONUS",
+        {{ astra_source_sync_watermark() }} AS "astra_source_sync_watermark",
+        CAST('ASTRA_DATA' AS VARCHAR) AS "created_by",
+        CAST('ASTRA_DATA' AS VARCHAR) AS "modified_by",
+        CURRENT_TIMESTAMP()::TIMESTAMP_NTZ AS "created_date",
+        CURRENT_TIMESTAMP()::TIMESTAMP_NTZ AS "modified_date"
+    FROM base_src
+    LEFT JOIN src_1 ON base_src."HUB_HK" = src_1."HUB_HK"
+)
+{% if astra_is_incremental() %}
+SELECT
+    source_row."EMPLOYEE_HK" AS "EMPLOYEE_HK",
+    source_row."EFFECTIVE_DATE_SK" AS "EFFECTIVE_DATE_SK",
+    source_row."ENO" AS "ENO",
+    source_row."EFFECTIVE_DATE" AS "EFFECTIVE_DATE",
+    source_row."CURRENCY" AS "CURRENCY",
+    source_row."BASIC_SALARY" AS "BASIC_SALARY",
+    source_row."BONUS" AS "BONUS",
+    source_row."astra_source_sync_watermark" AS "astra_source_sync_watermark",
+    COALESCE(target_row."created_by", source_row."created_by") AS "created_by",
+    source_row."modified_by" AS "modified_by",
+    COALESCE(target_row."created_date", source_row."created_date") AS "created_date",
+    source_row."modified_date" AS "modified_date"
+FROM fact_source AS source_row
+LEFT JOIN {{ this }} AS target_row ON target_row."EMPLOYEE_HK" = source_row."EMPLOYEE_HK" AND target_row."EFFECTIVE_DATE_SK" = source_row."EFFECTIVE_DATE_SK"
+WHERE target_row."EMPLOYEE_HK" IS NULL
+    OR source_row."ENO" IS DISTINCT FROM target_row."ENO"
+    OR source_row."EFFECTIVE_DATE" IS DISTINCT FROM target_row."EFFECTIVE_DATE"
+    OR source_row."CURRENCY" IS DISTINCT FROM target_row."CURRENCY"
+    OR source_row."BASIC_SALARY" IS DISTINCT FROM target_row."BASIC_SALARY"
+    OR source_row."BONUS" IS DISTINCT FROM target_row."BONUS"
+{% else %}
+SELECT
+    source_row."EMPLOYEE_HK" AS "EMPLOYEE_HK",
+    source_row."EFFECTIVE_DATE_SK" AS "EFFECTIVE_DATE_SK",
+    source_row."ENO" AS "ENO",
+    source_row."EFFECTIVE_DATE" AS "EFFECTIVE_DATE",
+    source_row."CURRENCY" AS "CURRENCY",
+    source_row."BASIC_SALARY" AS "BASIC_SALARY",
+    source_row."BONUS" AS "BONUS",
+    source_row."astra_source_sync_watermark" AS "astra_source_sync_watermark",
+    source_row."created_by" AS "created_by",
+    source_row."modified_by" AS "modified_by",
+    source_row."created_date" AS "created_date",
+    source_row."modified_date" AS "modified_date"
+FROM fact_source AS source_row
+{% endif %}
